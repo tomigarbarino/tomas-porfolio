@@ -30,7 +30,9 @@ const { professionalCapabilities, professionalEvidence, professionalIdentity } =
 const pairs = [
   ['/', '/es'], ['/en/agora', '/es/agora'], ['/en/trainly', '/es/trainly'],
   ['/en/orquestador', '/es/orquestador'], ['/writing', '/es/writing'],
-  ['/writing/jev', '/es/writing/jev'], ['/product-engineering', '/es/product-engineering'],
+  ['/writing/jev', '/es/writing/jev'], ['/research', '/es/research'],
+  ...['ai-evaluation', 'rag-observability', 'multi-agent-architectures', 'astra-orchestration'].map(slug => [`/research/${slug}`, `/es/research/${slug}`]),
+  ['/product-engineering', '/es/product-engineering'],
 ];
 const absolute = pathname => `${seo.SITE_URL}${pathname}`;
 const entries = load('src/app/sitemap.ts').default().map(entry => ({
@@ -62,6 +64,20 @@ test('page metadata agrees with canonical sitemap entries and equivalent languag
     assert.ok(entry, canonical);
     assert.equal(item.openGraph.url, canonical);
     assert.deepEqual(Object.fromEntries(Object.entries(item.alternates.languages).map(([lang, pathname]) => [lang, absolute(pathname)])), entry.languages);
+  }
+});
+
+test('every artifact has bilingual evidence fields, a sitemap entry and a versioned source', () => {
+  const { slugs, records, release, studyPath } = load('src/research/catalog.ts');
+  assert.equal(release, 'https://github.com/tomigarbarino/ai-engineering-research-lab/tree/v1.0.0');
+  assert.equal(slugs.length, 4);
+  for (const slug of slugs) {
+    for (const language of ['en', 'es']) {
+      const record = records[slug][language];
+      for (const field of ['title', 'data', 'method', 'result', 'limit']) assert.ok(record[field]?.length, slug + '/' + field);
+      assert.notEqual(record.title, records[slug][language === 'en' ? 'es' : 'en'].title);
+      assert.ok(entries.some(item => item.url === absolute(studyPath(language, slug))));
+    }
   }
 });
 

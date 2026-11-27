@@ -7,5 +7,10 @@ export const INDEXABLE_ENGLISH_PATHS = [
   "/en/trainly",
   "/en/orquestador",
   "/writing",
+  "/research",
+  "/research/ai-evaluation",
+  "/research/rag-observability",
+  "/research/multi-agent-architectures",
+  "/research/astra-orchestration",
   "/writing/jev",
 ] as const;

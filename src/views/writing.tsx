@@ -25,7 +25,7 @@ export default function WritingPage() {
           </details>
         </div>
       </section>
-      <footer className="wr-footer"><p>Research informs the work.<br />The work raises the next question.</p><Link href="/#work">Explore my work →</Link><Link href="/#contact">Discuss a product or role ↗</Link></footer>
+      <footer className="wr-footer"><p>Research informs the work.<br />The work raises the next question.</p><Link href="/research">Explore the AI engineering lab →</Link><Link href="/#work">Explore my work →</Link><Link href="/#contact">Discuss a product or role ↗</Link></footer>
     </main>
   </MotionPreference>;
 }

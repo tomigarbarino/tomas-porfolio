@@ -32,7 +32,8 @@ export function SiteHeader({ context = "home", backHref = "/#work", backLabel = 
   const { paused, setPaused, reducedMotion } = useMotionPreference();
   const pathname = usePathname();
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash.slice(1), () => "");
-  const active = pathname.startsWith("/product-engineering") ? "profile" : pathname.startsWith("/writing") ? "writing" : context === "case" ? "work" : hash;
+  const inWriting = pathname.startsWith("/writing") || pathname.startsWith("/research");
+  const active = pathname.startsWith("/product-engineering") ? "profile" : inWriting ? "writing" : context === "case" ? "work" : hash;
 
   return (
     <header className={`site-header site-header--${context}`}>

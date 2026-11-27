@@ -49,6 +49,11 @@ export function ProductEngineeringProfile({ language }: { language: "en" | "es" 
         </article>)}
       </section>
 
+      <section className="pe-fit" aria-labelledby="lab-heading">
+        <h2 id="lab-heading">AI engineering lab</h2>
+        <p>Explore the evaluation, retrieval and agent workflow experiments and their reproducibility records.</p>
+        <Link className="pe-case__link" href="/research">Explore the AI engineering lab →</Link>
+      </section>
       <section className="pe-fit" aria-labelledby="fit-title"><h2 id="fit-title">{copy.fit.heading}</h2><p>{copy.fit.text}</p></section>
       <section className="pe-contact" id="project" aria-labelledby="project-title">
         <h2 id="project-title">{copy.contactHeading}</h2>
