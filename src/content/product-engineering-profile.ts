@@ -79,14 +79,6 @@ export const productEngineeringProfile: Record<"en" | "es", ProfileCopy> = {
         href: professionalEvidence.trainly.path,
         linkLabel: "Read the Trainly case",
       },
-      {
-        title: "JEV · evaluate model decisions against a stated reference",
-        claim: "I authored a retrospective study of JEV in Agora: how to evaluate interview answers, choose CV decision thresholds and make the cost of human review explicit.",
-        attribution: "Research authored by Tomás Garbarino, published by Flock Labs on October 4, 2026.",
-        limitation: "The study separates retrospective evaluation from the production incident described in the Agora case.",
-        href: professionalEvidence.jev.path,
-        linkLabel: "Read the study and its methods",
-      },
     ],
     fit: {
       heading: "Where I can be useful",
@@ -144,14 +136,6 @@ export const productEngineeringProfile: Record<"en" | "es", ProfileCopy> = {
         experience: teamProjectExperience.trainly.es,
         href: languagePaths(professionalEvidence.trainly.path).es,
         linkLabel: "Leer el caso Trainly",
-      },
-      {
-        title: "JEV · evaluar decisiones del modelo frente a una referencia explícita",
-        claim: "Soy autor de un estudio retrospectivo sobre JEV en Agora: cómo evaluar respuestas de entrevistas, elegir umbrales de decisión sobre CVs y hacer explícito el costo de la revisión humana.",
-        attribution: "Estudio de Tomás Garbarino, publicado por Flock Labs el 4 de octubre de 2026.",
-        limitation: "El estudio distingue la evaluación retrospectiva del incidente de producción que se cuenta en el caso de Agora.",
-        href: languagePaths(professionalEvidence.jev.path).es,
-        linkLabel: "Leer el estudio y sus métodos",
       },
     ],
     fit: {

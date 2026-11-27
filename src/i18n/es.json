@@ -1121,5 +1121,19 @@
   "Orquestador — an AI Day challenge at Flock": "Orquestador — un desafío del AI Day de Flock",
   "A challenge built by Tomás Garbarino for Flock’s AI Day: public-source inputs, a recorded local AI run, evidence checks, a blocked unsupported claim and a draft for human review.": "Un desafío desarrollado por Tomás Garbarino para el AI Day de Flock: fuentes públicas, una ejecución local de IA registrada, controles de evidencia, una afirmación sin respaldo bloqueada y un borrador para revisión humana.",
   "FLOCK AI DAY CHALLENGE / PRODUCT DESIGN + ENGINEERING / 2026": "DESAFÍO FLOCK AI DAY / DISEÑO DE PRODUCTO + INGENIERÍA / 2026",
-  "Built for an AI Day challenge at Flock I+D · public-source example · recorded local-model run. Explore the replay and download its review draft without an account or a live model call.": "Desarrollado para un desafío del AI Day de Flock I+D · ejemplo con fuentes públicas · ejecución local del modelo registrada. Explorá la reproducción y descargá el borrador para revisión sin una cuenta ni una llamada al modelo en vivo."
+  "Built for an AI Day challenge at Flock I+D · public-source example · recorded local-model run. Explore the replay and download its review draft without an account or a live model call.": "Desarrollado para un desafío del AI Day de Flock I+D · ejemplo con fuentes públicas · ejecución local del modelo registrada. Explorá la reproducción y descargá el borrador para revisión sin una cuenta ni una llamada al modelo en vivo.",
+  "Review interface": "Interfaz de revisión",
+  "Recruiters can inspect the evidence for each criterion before deciding how to proceed.": "El equipo de selección puede ver la evidencia de cada criterio antes de decidir cómo seguir.",
+  "Read the separate JEV study on evaluation and review thresholds →": "Leer el estudio de JEV sobre evaluación y umbrales de revisión →",
+  "View professional profile →": "Ver mi perfil profesional →",
+  "Research evidence: JEV study and AI engineering lab →": "Ver el estudio de JEV y el laboratorio de ingeniería de IA →",
+  "Read the JEV study or explore reproducible AI engineering experiments.": "Leé el estudio de JEV o explorá experimentos reproducibles de ingeniería de IA.",
+  "Reading notes on the results and their limits": "Notas de lectura sobre los resultados y sus límites",
+  "Published study": "Estudio publicado",
+  "How closely did interview scores match the reference panel, and which CV decisions should go to human review?": "¿Cuánto coincidieron las evaluaciones de entrevistas con el panel de referencia? ¿Qué decisiones sobre CV conviene derivar a revisión humana?",
+  "Read the full study →": "Leer el estudio completo →",
+  "Reproducible experiments": "Experimentos reproducibles",
+  "AI Engineering Research Lab": "Laboratorio de ingeniería de IA",
+  "Inspect the code, synthetic data and tests behind three experiments on evaluation, retrieval and agent workflows.": "Explorá el código, los datos sintéticos y las pruebas de tres experimentos sobre evaluación, recuperación de información y flujos de agentes.",
+  "Explore the experiments →": "Explorar los experimentos →"
 }

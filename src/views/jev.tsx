@@ -16,10 +16,9 @@ export default function JEVPage() {
     <a className="skip-link" href="#jev-study">Skip to complete study</a>
     <SiteHeader context="writing" backHref="/writing" backLabel="Writing & Research" />
     <main className="wr-page wr-reader" id="jev-main">
-      <nav className="wr-breadcrumb" aria-label="Breadcrumb"><Link href="/writing">Writing &amp; Research</Link><span aria-hidden="true">/</span><span aria-current="page">JEV</span></nav>
-      <header className="wr-heading"><p className="eyebrow">RESEARCH / FULL STUDY + READING NOTES</p><h1>A model score.<br /><span>A human decision.</span></h1><p>How JEV decides in Agora—and what a retrospective study can tell us about evaluation, thresholds and review.</p></header>
-      <nav className="wr-reader-nav" aria-label="Research contents"><a href="#jev-study">01 / Full study</a><a href="#jev-guide">02 / Reading notes</a><a href={report.localPath} download>Original report · Spanish PDF ↓</a></nav>
       <JevStudy />
+      <details className="wr-optional-notes">
+        <summary>Reading notes on the results and their limits</summary>
       <article id="jev-guide" className="wr-printout" aria-labelledby="jev-paper-title">
         <header className="wr-printout__header"><div className="wr-printout__stamp">READING NOTES / 001 <span>JEV / AGORA</span></div><h2 id="jev-paper-title">{JEV_PUBLICATION.englishTitle}</h2><p>By {JEV_PUBLICATION.author} · <time dateTime={JEV_PUBLICATION.publishedAt}>{JEV_PUBLICATION.displayDate}</time></p><p>These notes introduce the complete study above, available in English and Spanish. They highlight the research question and the limits of its findings; the full study retains all methods, comparisons and appendices.</p><a className="wr-ink-link" href="#jev-study">Read the complete study ↑</a></header>
         <div className="wr-reader-hint"><span aria-hidden="true">✳</span> Open the margin notes for context, interpretation and caveats.</div>
@@ -29,6 +28,7 @@ export default function JEVPage() {
         <section className="wr-annotated" aria-labelledby="jev-limits"><div><p className="wr-section-no">04 / LIMITS + NEXT QUESTIONS</p><h3 id="jev-limits">Keep the scope visible.</h3><p>The CV study covers one client’s call-center sales search in Spanish. Its human reference used 60 applications labeled by one member of the product team; alternative labels affected the estimates. These results cannot establish performance across languages, roles or demographic groups.</p><p>A useful next step would be independent human labeling and a held-out evaluation, followed by a monitored review policy. That is a proposal, not a result of this study.</p><p>I worked on the product being evaluated. That relationship belongs alongside the findings, so readers can judge the evidence with the right context.</p></div><aside><details className="wr-margin-note"><summary>04 / Research vs. product incident <span aria-hidden="true">+</span></summary><p>The missing-requirements incident in the Agora case uses different data and answers a different question. The paper does not validate every production decision described in that case.</p><Link href="/en/agora">See the Agora product case →</Link></details></aside></section>
         <footer className="wr-printout__footer"><p className="wr-section-no">END OF READING NOTES / FULL STUDY ABOVE</p><a className="wr-ink-link" href={report.localPath} download>Download original · Spanish PDF ↓</a><Link href="/en/agora">Related work: Agora →</Link></footer>
       </article>
+      </details>
       <footer className="wr-footer"><Link href="/writing">← Back to the catalogue</Link><Link href="/product-engineering#project">Discuss evaluation or product engineering ↗</Link></footer>
     </main>
   </MotionPreference>;

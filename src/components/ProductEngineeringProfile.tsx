@@ -37,7 +37,7 @@ export function ProductEngineeringProfile({ language }: { language: "en" | "es" 
       <section className="pe-evidence" aria-labelledby="evidence-title">
         <h2 id="evidence-title">{copy.proofHeading}</h2>
         {copy.proofCards.map((proof, index) => <article className="pe-case" key={proof.href}>
-          {images[index] ? <Link className="pe-case__image" href={proof.href} aria-label={proof.linkLabel}><Image {...images[index]} alt={proof.title} sizes="(max-width: 720px) 100vw, 440px" /></Link> : <div className="pe-paper" aria-hidden="true"><span>FLOCK LABS / 2026</span><strong>JEV</strong><span>Tomás Garbarino</span></div>}
+          <Link className="pe-case__image" href={proof.href} aria-label={proof.linkLabel}><Image {...images[index]} alt={proof.title} sizes="(max-width: 720px) 100vw, 440px" /></Link>
           <div className="pe-case__body">
             <h3>{proof.title}</h3>
             <p>{proof.claim}</p>
@@ -47,13 +47,9 @@ export function ProductEngineeringProfile({ language }: { language: "en" | "es" 
             <Link className="pe-case__link" href={proof.href}>{proof.linkLabel} <span aria-hidden="true">→</span></Link>
           </div>
         </article>)}
+        <Link className="pe-case__link" href="/writing">Research evidence: JEV study and AI engineering lab →</Link>
       </section>
 
-      <section className="pe-fit" aria-labelledby="lab-heading">
-        <h2 id="lab-heading">AI engineering lab</h2>
-        <p>Explore the evaluation, retrieval and agent workflow experiments and their reproducibility records.</p>
-        <Link className="pe-case__link" href="/research">Explore the AI engineering lab →</Link>
-      </section>
       <section className="pe-fit" aria-labelledby="fit-title"><h2 id="fit-title">{copy.fit.heading}</h2><p>{copy.fit.text}</p></section>
       <section className="pe-contact" id="project" aria-labelledby="project-title">
         <h2 id="project-title">{copy.contactHeading}</h2>

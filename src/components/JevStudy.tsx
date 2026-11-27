@@ -59,7 +59,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
       index--;
       rendered.push(<ol key={index} className={type === "reference" ? "jev-references" : "jev-list"}>{items}</ol>);
     } else if (block.type === "heading") {
-      rendered.push(<h4 id={block.id} key={index}>{block.text}</h4>);
+      rendered.push(<h3 id={block.id} key={index}>{block.text}</h3>);
     } else if (block.type === "table") {
       rendered.push(<StudyTable id={block.id} key={index} />);
     } else if (block.type === "figure") {
@@ -86,12 +86,12 @@ export function JevStudy() {
   return <article id="jev-study" className="jev-study" lang="es" aria-labelledby="jev-study-title" tabIndex={-1}>
     <header className="jev-study__header">
       <div className="jev-study__bar"><span>RESEARCH FILE 001 / ESTUDIO COMPLETO</span><span>TEXTO WEB + PDF</span></div>
-      <div className="jev-study__intro"><p className="eyebrow">INVESTIGACIÓN / OCTUBRE 2026</p><h2 id="jev-study-title">{study.title}</h2><p className="jev-study__subtitle">{study.subtitle}</p><p className="jev-study__byline">Por {JEV_PUBLICATION.author} · <time dateTime={JEV_PUBLICATION.publishedAt}>4 de octubre de 2026</time></p><p>Texto completo del estudio, con sus 7 figuras, 8 tablas, referencias y apéndices. Podés leerlo directamente acá o guardar el documento original.</p><div className="jev-study__actions"><a className="wr-ink-link" href="#jev-resumen">Empezar a leer ↓</a><a href={JEV_PUBLICATION.documentUrl} download>Descargar informe completo · PDF ↓</a></div></div>
+      <div className="jev-study__intro"><p className="eyebrow">INVESTIGACIÓN / OCTUBRE 2026</p><h1 id="jev-study-title">{study.title}</h1><p className="jev-study__subtitle">{study.subtitle}</p><p className="jev-study__byline">Por {JEV_PUBLICATION.author} · <time dateTime={JEV_PUBLICATION.publishedAt}>4 de octubre de 2026</time></p><p>Texto completo del estudio, con sus 7 figuras, 8 tablas, referencias y apéndices. Podés leerlo directamente acá o guardar el documento original.</p><div className="jev-study__actions"><a className="wr-ink-link" href="#jev-resumen">Empezar a leer ↓</a><a href={JEV_PUBLICATION.documentUrl} download>Descargar informe completo · PDF ↓</a></div></div>
     </header>
     <div className="jev-study__layout">
       <aside id="jev-contents" className="jev-study__contents"><p>ÍNDICE / 16 SECCIONES</p><div className="jev-study__desktop-contents"><Contents /></div><details className="jev-study__mobile-contents"><summary>Abrir índice del estudio <span aria-hidden="true">+</span></summary><Contents /></details></aside>
       <div className="jev-study__body">{study.sections.map(section => <section id={`jev-${section.id}`} key={section.id} className="jev-section" aria-labelledby={`jev-${section.id}-title`}>
-        <div className="jev-section__heading"><h3 id={`jev-${section.id}-title`}>{section.title}</h3><a href="#jev-contents" aria-label={`Volver al índice desde ${section.title}`}>Índice ↑</a></div>
+        <div className="jev-section__heading"><h2 id={`jev-${section.id}-title`}>{section.title}</h2><a href="#jev-contents" aria-label={`Volver al índice desde ${section.title}`}>Índice ↑</a></div>
         <Blocks blocks={section.blocks} />
       </section>)}</div>
     </div>
