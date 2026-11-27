@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://tomas-garbarino.vercel.app/sitemap.xml

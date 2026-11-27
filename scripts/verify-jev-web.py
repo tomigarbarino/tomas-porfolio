@@ -103,7 +103,7 @@ def main():
     page = StudyHTML()
     page.feed(html)
     assert page.embeds == 0, "The study must not depend on a PDF embed"
-    assert page.canonical == "https://tomas-garbarino.vercel.app" + prefix + "/writing/jev"
+    assert page.canonical == "https://tomasgarbarino.com" + prefix + "/writing/jev"
     assert page.sections == [f'jev-{section["id"]}' for section in study["sections"]]
     assert page.figures == [f"jev-figure-{n}" for n in range(1, 8)]
     assert page.references == [f"jev-ref-{n}" for n in range(1, 26)]

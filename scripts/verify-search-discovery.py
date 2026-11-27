@@ -8,10 +8,9 @@ from urllib.parse import urlparse
 from xml.etree import ElementTree
 
 
-SITE = 'https://tomas-garbarino.vercel.app'
+SITE = 'https://tomasgarbarino.com'
 PERSON_ID = SITE + '/#person'
 WEBSITE_ID = SITE + '/#website'
-PAPER = 'https://www.flocklabs.ar/research/como-decide-jev-en-agora-probabilidades-umbrales-y-revision-humana'
 ROUTES = ('/', '/en/agora', '/en/trainly')
 
 
@@ -75,7 +74,7 @@ def main():
     args = parser.parse_args()
     base = urlparse(args.base_url)
     local = base.hostname in ('localhost', '127.0.0.1') and base.scheme == 'http'
-    production = base.hostname == 'tomas-garbarino.vercel.app' and base.scheme == 'https'
+    production = base.hostname == 'tomasgarbarino.com' and base.scheme == 'https'
     if not (local or production) or base.path not in ('', '/') or base.query or base.fragment:
         parser.error('Use a local HTTP preview or the canonical production HTTPS origin.')
     checks = []
@@ -147,9 +146,9 @@ def main():
                   and profile.get('mainEntity', {}).get('@id') == PERSON_ID
                   and profile.get('isPartOf', {}).get('@id') == WEBSITE_ID
                   and {'/en/agora', '/en/trainly'}.issubset(page.links))
-            check('home attribution distinguishes Flock and Batech',
-                  'Flock I+D' in page.meta.get('description', '')
-                  and 'Former Frontend Lead at Batech' in page.meta.get('description', ''))
+            check('home description identifies the professional and employer',
+                  'Tomás Garbarino' in page.meta.get('description', '')
+                  and 'Flock I+D' in page.meta.get('description', ''))
         else:
             case = by_id.get(canonical + '#case-study', {})
             expected_name = 'Agora' if route.endswith('agora') else 'Trainly'
@@ -163,9 +162,14 @@ def main():
             check(route + ' actual case screenshot in graph', image == page.meta.get('og:image')
                   and image.startswith(SITE + '/media/' + expected_name.lower() + '/'), image=image)
             if route.endswith('agora'):
-                check('Agora research citation and bounded evidence', case.get('citation') == PAPER
-                      and PAPER in page.links and '80.9%' in server_text and '54.1%' in server_text
-                      and 'hiring outcomes were not measured' in server_text)
+                research_status, _, research_body = get('/writing/jev')
+                research = Page()
+                research.feed(research_body.decode('utf-8'))
+                research_text = ' '.join(' '.join(research.text).split())
+                check('Agora research citation and bounded evidence', case.get('citation') == SITE + '/writing/jev'
+                      and '/writing/jev' in page.links and research_status == 200
+                      and all(value in research_text for value in (
+                          '80.9%', '54.1%', 'The result does not establish better hiring')))
         for name in ('og:image', 'twitter:image'):
             image = page.meta.get(name, '')
             if image.startswith(SITE + '/'):
@@ -177,7 +181,7 @@ def main():
               and headers.get('content-type', '').startswith('image/'), status=status)
     status, _, raw = get('/robots.txt')
     robots = raw.decode('utf-8')
-    check('robots preserves public crawl access', status == 200 and 'User-agent: *' in robots
+    check('robots preserves public crawl access', status == 200 and 'user-agent: *' in robots.lower()
           and 'Allow: /' in robots and 'Sitemap: ' + SITE + '/sitemap.xml' in robots)
     status, _, raw = get('/sitemap.xml')
     try:
@@ -185,8 +189,8 @@ def main():
         locations = [element.text for element in root.findall('{*}url/{*}loc')]
     except ElementTree.ParseError:
         locations = []
-    check('sitemap has canonical public routes', status == 200
-          and set(locations) == {SITE + route for route in ROUTES}, locations=locations)
+    check('sitemap includes canonical public routes', status == 200
+          and {SITE + route for route in ROUTES}.issubset(locations), locations=locations)
     status, _, _ = get('/search-verification-unknown-route')
     check('unknown route returns HTTP 404', status == 404, status=status)
     report = {

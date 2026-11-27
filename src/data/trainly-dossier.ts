@@ -1,7 +1,7 @@
 // Published case enriched with the approved 2026-10-13 real-interface package.
 // Demo fixtures show product behavior, not measured client outcomes.
 export const trainlyDossier = {
-  source: "https://tomas-garbarino.vercel.app/en/trainly",
+  source: "https://tomasgarbarino.com/en/trainly",
   sections: [
     { id: "challenge", label: "Challenge" },
     { id: "loop", label: "Product loop" },

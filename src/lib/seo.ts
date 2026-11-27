@@ -1,25 +1,36 @@
 import type { Metadata } from "next";
 import { languageAlternates } from "@/i18n/routes";
+import { SITE_URL } from "@/i18n/site";
 
+export { SITE_URL } from "@/i18n/site";
 export const HOME_PATH = "/";
 const RESEARCH_PATH = "/writing/jev";
-export const SITE_URL = "https://tomas-garbarino.vercel.app";
-export const SITE_NAME = "Tomás Garbarino — Product Engineer / Applied AI";
+export const SITE_NAME = "Tomás Garbarino";
+export const HOME_TITLE = "Tomás Garbarino — Product Engineer & Applied AI";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const HOME_DESCRIPTION =
-  "Product Engineer / Applied AI at Flock I+D. Customer discovery, product decisions and hands-on AI for Agora and Trainly. Former Frontend Lead at Batech.";
+  "Tomás Garbarino is a Product Engineer at Flock I+D with over five years in software development. Explore applied AI case studies and research.";
+
+export const HOME_SOCIAL_IMAGE = {
+  url: `${SITE_URL}/media/portfolio-home-20261029.jpg`,
+  width: 1521,
+  height: 667,
+  alt: "Tomás Garbarino — Observatory portfolio",
+} as const;
 
 const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Tomás Garbarino",
+  alternateName: "Tomas Garbarino",
   url: `${SITE_URL}/`,
   jobTitle: "Product Engineer / Applied AI",
   description:
     "I connect customer discovery, product decisions and hands-on AI implementation.",
-  worksFor: { "@type": "Organization", name: "Flock I+D" },
+  worksFor: { "@type": "Organization", name: "Flock I+D", url: "https://www.flocklabs.ar/labs/producto" },
+  knowsAbout: ["Product engineering", "Applied AI", "AI evaluation", "Frontend architecture", "Human review of AI decisions"],
   sameAs: [
     "https://www.linkedin.com/in/tomas-garbarino/",
     "https://github.com/tomigarbarino",
@@ -108,8 +119,9 @@ export function contentPageMetadata({ path, title, description, language }: Cont
       type: "website",
       locale: language === "es" ? "es_AR" : "en_US",
       alternateLocale: [language === "es" ? "en_US" : "es_AR"],
+      images: [HOME_SOCIAL_IMAGE],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [HOME_SOCIAL_IMAGE] },
   };
 }
 
@@ -136,23 +148,30 @@ export function caseStudyMetadata(key: CaseStudy): Metadata {
   };
 }
 
-export const profileStructuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    person,
-    website,
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE_URL}${HOME_PATH}#profile`,
-      url: `${SITE_URL}${HOME_PATH}`,
-      name: SITE_NAME,
-      description: HOME_DESCRIPTION,
-      inLanguage: "en",
-      mainEntity: { "@id": PERSON_ID },
-      isPartOf: { "@id": WEBSITE_ID },
-    },
-  ],
-} as const;
+export function profilePageStructuredData(path: string, title: string, description: string, language: "en" | "es") {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      person,
+      website,
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#profile`,
+        url,
+        name: title,
+        description,
+        inLanguage: language,
+        mainEntity: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+    ],
+  } as const;
+}
+
+export const profileStructuredData = profilePageStructuredData(
+  HOME_PATH, HOME_TITLE, HOME_DESCRIPTION, HOME_PATH.startsWith("/es") ? "es" : "en",
+);
 
 export function caseStudyStructuredData(key: CaseStudy) {
   const item = cases[key];

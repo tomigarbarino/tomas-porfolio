@@ -2,31 +2,31 @@
 
 A portfolio that connects the products I've worked on with the decisions, interfaces, and engineering behind them. Explore my contribution to Agora, Trainly, and Batech, then inspect how this site is built.
 
-**[Explore the portfolio](https://tomas-garbarino.vercel.app/) · [Download my CV](https://tomas-garbarino.vercel.app/documents/tomas-garbarino-cv-en.pdf) · [Get in touch](https://www.linkedin.com/in/tomas-garbarino/)**
+**[Explore the portfolio](https://tomasgarbarino.com/) · [Download my CV](https://tomasgarbarino.com/documents/tomas-garbarino-cv-en.pdf) · [Get in touch](https://www.linkedin.com/in/tomas-garbarino/)**
 
 ## English and Spanish
 
-Use the **EN / ES** switch on any page to keep reading in the other language, including case studies and the full research with translated vector labels. [Leer en español](https://tomas-garbarino.vercel.app/es). The original report and recorded source artifacts keep their original language. See [localization architecture and checks](docs/portfolio-languages.md).
+Use the **EN / ES** switch on any page to keep reading in the other language, including case studies and the full research with translated vector labels. [Leer en español](https://tomasgarbarino.com/es). The original report and recorded source artifacts keep their original language. See [localization architecture and checks](docs/portfolio-languages.md).
 
 ## Writing & Research
 
-**[Writing & Research](https://tomas-garbarino.vercel.app/writing)** is an independent catalogue, alongside Work. The [JEV research page](https://tomas-garbarino.vercel.app/writing/jev) renders the complete study directly as web text, with all 7 figures, 8 tables, 25 references and appendices. The original 17-page PDF remains available to download, alongside separate annotated reading notes. The study covers AI interview evaluation, CV decision thresholds and human review in Agora, authored by Tomás Garbarino. The homepage keeps a brief preview after the work.
+**[Writing & Research](https://tomasgarbarino.com/writing)** is an independent catalogue, alongside Work. The [JEV research page](https://tomasgarbarino.com/writing/jev) renders the complete study directly as web text, with all 7 figures, 8 tables, 25 references and appendices. The original 17-page PDF remains available to download, alongside separate annotated reading notes. The study covers AI interview evaluation, CV decision thresholds and human review in Agora, authored by Tomás Garbarino. The homepage keeps a brief preview after the work.
 
 ## Product engineering profile
 
-The [English profile](https://tomas-garbarino.vercel.app/product-engineering) and [perfil en español](https://tomas-garbarino.vercel.app/es/product-engineering) connect discovery, end-to-end implementation and AI integration to public evidence from Agora, Trainly and the JEV study. The pages identify contribution boundaries and give visitors a direct way to start a project conversation. See [discovery architecture and verification](docs/seo-geo-discoverability.md).
+The [English profile](https://tomasgarbarino.com/product-engineering) and [perfil en español](https://tomasgarbarino.com/es/product-engineering) connect discovery, end-to-end implementation and AI integration to public evidence from Agora, Trainly and the JEV study. The pages identify contribution boundaries and give visitors a direct way to start a project conversation. See [discovery architecture and verification](docs/seo-geo-discoverability.md).
 
 ## Start with the work
 
 | Case | Product problem | My contribution |
 | --- | --- | --- |
-| **[Agora](https://tomas-garbarino.vercel.app/en/agora)** | Bringing recruiting, candidate preparation, interviews, and AI-assisted matching into a usable workflow. | The case describes personal responsibilities, the candidate experience, and an anonymized matching decision, separating my work from team validation. |
-| **[Trainly](https://tomas-garbarino.vercel.app/en/trainly)** | Connecting learning, an AI tutor, and competency validation in one product flow. | Product flow, frontend, and AI integration, with an implemented interface and architecture explained in the case. |
-| **[Batech](https://tomas-garbarino.vercel.app/)** | Turning AI and computer vision capabilities into a SaaS interface. | Built the frontend foundation and grew into frontend leadership. The career story separates my contribution from company footage. |
+| **[Agora](https://tomasgarbarino.com/en/agora)** | Bringing recruiting, candidate preparation, interviews, and AI-assisted matching into a usable workflow. | The case describes personal responsibilities, the candidate experience, and an anonymized matching decision, separating my work from team validation. |
+| **[Trainly](https://tomasgarbarino.com/en/trainly)** | Connecting learning, an AI tutor, and competency validation in one product flow. | Product flow, frontend, and AI integration, with an implemented interface and architecture explained in the case. |
+| **[Batech](https://tomasgarbarino.com/)** | Turning AI and computer vision capabilities into a SaaS interface. | Built the frontend foundation and grew into frontend leadership. The career story separates my contribution from company footage. |
 
 Agora and Trainly are projects at **Flock I+D**, where I work as a Product Engineer. The full career story is **Minecraft experiments → digital menus offered to restaurants → Hogarth Worldwide → Batech → Flock I+D**.
 
-[Orquestador de entregables](https://tomas-garbarino.vercel.app/en/orquestador) was built for an AI Day challenge at Flock I+D. Its dedicated case remains available as a challenge project, separate from the product work above.
+[Orquestador de entregables](https://tomasgarbarino.com/en/orquestador) was built for an AI Day challenge at Flock I+D. Its dedicated case remains available as a challenge project, separate from the product work above.
 
 For a quick overview, open **Quick profile** on the site. For the reasoning behind a product flow, open a case study.
 
@@ -61,6 +61,8 @@ npm start
 ```
 
 The project uses Next.js, React, TypeScript, Tailwind CSS, GSAP, and Lenis. The dev and build commands explicitly select Webpack. Vercel is configured for Next.js; legacy portfolio routes redirect to the current pages.
+
+See the [domain migration and SEO audit](docs/seo/AUDIT.md) for the crawl, metadata and production checks.
 
 ## Verify and explore the implementation
 
@@ -102,4 +104,4 @@ The downloadable English CV is served from `public/documents/tomas-garbarino-cv-
 
 I build **web products, internal tools, and AI-assisted workflows**, with a background in frontend engineering and a focus on making the whole flow usable. I'm interested in Product Engineer and AI Product Engineer roles, and scoped projects where a repetitive manual process can become a working tool.
 
-**[See the work and contact me](https://tomas-garbarino.vercel.app/)**
+**[See the work and contact me](https://tomasgarbarino.com/)**

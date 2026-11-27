@@ -6,7 +6,7 @@ export const portfolioProfile = {
   opportunities:
     "Product Engineer, Applied AI and Forward Deployed Engineer opportunities.",
   email: "tomasgarbarino.dev@gmail.com",
-  publishedPortfolio: "https://tomas-garbarino.vercel.app/",
+  publishedPortfolio: "https://tomasgarbarino.com/",
 } as const;
 
 export const portfolioMedia = {
@@ -110,7 +110,7 @@ export const trainlyCase = {
     "Clients use Trainly, and the product continues to grow. This case presents the implemented product flow, interface and technical architecture.",
   limits:
     "This case does not report quantified learning outcomes. Demo values are illustrative; they are not customer results. The system overview does not attribute model training to my work.",
-  source: "https://tomas-garbarino.vercel.app/en/trainly",
+  source: "https://tomasgarbarino.com/en/trainly",
 } as const;
 
 export const batechCase = {
@@ -138,5 +138,5 @@ export const batechCase = {
     "The published portfolio describes my frontend contribution. Public company material shows the product context; it does not establish authorship of computer vision models or attribute company metrics to my work.",
   limits:
     "The public material does not yet document the specific constraints, alternatives, tradeoffs and validation behind the architecture decision.",
-  source: "https://tomas-garbarino.vercel.app/en",
+  source: "https://tomasgarbarino.com/",
 } as const;

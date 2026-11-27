@@ -1,3 +1,5 @@
 # Recorded inputs and the copied gate retain their exact bytes on Windows/Linux.
 src/content/orquestador-sources.json -text
 src/lib/orquestador/caso-guiado.mjs -text
+# The JEV provenance tests use SHA-256 of the published SVG bytes.
+public/media/research/jev/*-portfolio.svg text eol=lf

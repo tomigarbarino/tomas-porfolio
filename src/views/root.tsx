@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { PersonalCursor } from "@/components/PersonalCursor";
 import { CursorInkTrail } from "@/components/CursorInkTrail";
 import { CaseStudyPreviewProvider } from "@/components/CaseStudyDirectory";
-import { HOME_DESCRIPTION, HOME_PATH, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_PATH, HOME_SOCIAL_IMAGE, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "@/app/globals.css";
 import "@/i18n/localized.css";
 import { languageAlternates } from "@/i18n/routes";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: HOME_PATH, languages: languageAlternates(HOME_PATH) },
   title: {
-    default: "Tomás Garbarino | Product Engineer / Applied AI",
+    default: HOME_TITLE,
     template: "%s | Tomás Garbarino",
   },
   description: HOME_DESCRIPTION,
@@ -24,19 +24,19 @@ export const metadata: Metadata = {
   openGraph: {
     url: `${SITE_URL}${HOME_PATH}`,
     siteName: SITE_NAME,
-    title: "Tomás Garbarino | Product Engineer / Applied AI",
+    title: HOME_TITLE,
     description:
       "Real problems. Working systems. Product engineering, frontend and AI integration.",
     type: "website",
-    images: [{ url: "/media/portfolio-home-20261029.jpg", width: 1521, height: 667, alt: "Tomás Garbarino — Observatory portfolio" }],
+    images: [HOME_SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tomás Garbarino | Product Engineer / Applied AI",
+    title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: "/media/portfolio-home-20261029.jpg", alt: "Tomás Garbarino — Observatory portfolio" }],
+    images: [HOME_SOCIAL_IMAGE],
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: ["/favicon.ico", "/icon.svg"], apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

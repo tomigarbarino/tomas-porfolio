@@ -69,7 +69,7 @@ def case_reading(suite):
     suite.pause()
     require(page.locator('h1').count() == 1, 'Expected one case heading')
     require('Agora' in page.locator('h1').inner_text(), 'Wrong case heading')
-    require(page.locator('link[rel="canonical"]').get_attribute('href') == 'https://tomas-garbarino.vercel.app/en/agora', 'Wrong canonical')
+    require(page.locator('link[rel="canonical"]').get_attribute('href') == 'https://tomasgarbarino.com/en/agora', 'Wrong canonical')
     require(page.locator('.site-header__back').get_attribute('href') == '/#agora', 'Wrong return section')
     require('Product Owner' in page.locator('main').inner_text(), 'Personal role missing')
     order = page.locator('.ad-content > .ad-section').evaluate_all('sections => sections.map(section => section.id)')

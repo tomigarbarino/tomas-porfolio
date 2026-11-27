@@ -49,7 +49,7 @@ def main():
     args = args_parser.parse_args()
     base = urlparse(args.base_url)
     allowed = (base.scheme == 'http' and base.hostname in ('localhost', '127.0.0.1')) or (
-        base.scheme == 'https' and base.hostname == 'tomas-garbarino.vercel.app')
+        base.scheme == 'https' and base.hostname == 'tomasgarbarino.com')
     if not allowed or base.path not in ('', '/') or base.query or base.fragment:
         args_parser.error('Use a local HTTP build or the canonical production HTTPS origin.')
     results = []

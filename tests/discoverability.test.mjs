@@ -31,9 +31,9 @@ const pairs = [
   ['/writing/jev', '/es/writing/jev'], ['/product-engineering', '/es/product-engineering'],
 ];
 const absolute = pathname => `${seo.SITE_URL}${pathname}`;
-const entries = [...read('public/sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, body]) => ({
-  url: body.match(/<loc>([^<]+)<\/loc>/)?.[1],
-  languages: Object.fromEntries([...body.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)].map(([, language, href]) => [language, href])),
+const entries = load('src/app/sitemap.ts').default().map(entry => ({
+  url: entry.url,
+  languages: entry.alternates.languages,
 }));
 
 test('sitemap has only canonical page pairs, with reciprocal absolute language links', () => {
@@ -44,7 +44,7 @@ test('sitemap has only canonical page pairs, with reciprocal absolute language l
     assert.ok(entry, pathname);
     assert.deepEqual(entry.languages, { en: absolute(en), es: absolute(es), 'x-default': absolute(en) });
   }
-  assert.match(read('public/sitemap.xml'), /xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
+  assert.equal(seo.SITE_URL, 'https://tomasgarbarino.com');
 });
 
 test('page metadata agrees with canonical sitemap entries and equivalent languages', () => {
@@ -82,13 +82,17 @@ test('professional entity and case narrative authorship stay distinct', () => {
 });
 
 test('research uses the shared website identity and keeps publication date on the original study', () => {
-  const article = writing.writingStructuredData(true);
+  const graph = writing.writingStructuredData(true)['@graph'];
+  const article = graph.find(item => item['@type'] === 'Article');
+  const breadcrumbs = graph.find(item => item['@type'] === 'BreadcrumbList');
   assert.equal(article.isPartOf['@id'], seo.WEBSITE_ID);
   assert.equal(article.mainEntityOfPage, article.url);
-  assert.equal(article.hasPart.datePublished, '2026-10-04');
-  assert.equal(article.hasPart.inLanguage, 'es');
-  assert.equal(article.encoding.contentUrl, article.hasPart.url);
+  assert.equal(article.author['@id'], seo.PERSON_ID);
+  assert.equal(article.citation.datePublished, '2026-10-04');
+  assert.equal(article.citation.inLanguage, 'es');
+  assert.equal(article.encoding.contentUrl, article.citation.url);
   assert.equal(article.datePublished, undefined);
+  assert.deepEqual(breadcrumbs.itemListElement.map(item => item.item), [absolute('/writing'), article.url]);
 });
 
 test('Spanish generated metadata keeps its own canonical and profile ID', t => {
@@ -105,8 +109,9 @@ test('Spanish generated metadata keeps its own canonical and profile ID', t => {
 });
 
 test('robots preserves general crawling without adding a training-specific policy', () => {
-  const robots = read('public/robots.txt');
-  assert.match(robots, /User-agent: \*\s+Allow: \/\s/);
-  assert.match(robots, /Sitemap: https:\/\/tomas-garbarino\.vercel\.app\/sitemap\.xml/);
-  assert.doesNotMatch(robots, /GPTBot|OAI-SearchBot|ChatGPT-User/);
+  const robots = load('src/app/robots.ts').default();
+  assert.deepEqual(robots, {
+    rules: { userAgent: '*', allow: '/' },
+    sitemap: 'https://tomasgarbarino.com/sitemap.xml',
+  });
 });

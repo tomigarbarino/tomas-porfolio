@@ -4,7 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { MotionPreference } from "./MotionPreference";
 import { StructuredData } from "./StructuredData";
 import { productEngineeringProfile } from "@/content/product-engineering-profile";
-import { PERSON_ID, SITE_URL } from "@/lib/seo";
+import { profilePageStructuredData } from "@/lib/seo";
 import "./product-engineering-profile.css";
 
 export function ProductEngineeringProfile({ language }: { language: "en" | "es" }) {
@@ -16,13 +16,7 @@ export function ProductEngineeringProfile({ language }: { language: "en" | "es" 
   ];
 
   return <MotionPreference>
-    <StructuredData data={{
-      "@context": "https://schema.org", "@type": "ProfilePage",
-      "@id": `${SITE_URL}${path}#profile`, url: `${SITE_URL}${path}`,
-      name: copy.title, description: copy.description, inLanguage: language,
-      mainEntity: { "@type": "Person", "@id": PERSON_ID, name: "Tomás Garbarino", url: SITE_URL, jobTitle: "Product Engineer / Applied AI", sameAs: ["https://www.linkedin.com/in/tomas-garbarino/", "https://github.com/tomigarbarino"] },
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-    }} />
+    <StructuredData data={profilePageStructuredData(path, copy.title, copy.description, language)} />
     <a className="skip-link" href="#profile-main">{copy.skipLabel}</a>
     <SiteHeader context="writing" backHref={language === "es" ? "/es" : "/"} backLabel={copy.backLabel} />
     <main id="profile-main" className="pe-page">
