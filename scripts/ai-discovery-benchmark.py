@@ -6,7 +6,7 @@ from pathlib import Path
 
 DIRECTORY = Path(__file__).resolve().parents[1] / 'docs' / 'seo' / 'ai-discovery'
 FIELDS = ('mentions_identity', 'identification_correct', 'homonym_confusion',
-          'canonical_citation', 'canonical_link')
+          'canonical_citation', 'canonical_link', 'recommends_identity')
 
 
 def main():
@@ -38,7 +38,7 @@ def main():
         if row['web_search'] not in ('on', 'off', 'unknown'):
             parser.error(f'Invalid web-search state for {key!r}')
         for field in FIELDS:
-            value = row[field]
+            value = row.get(field) if field == 'recommends_identity' else row[field]
             if value is not None and type(value) is not bool:
                 parser.error(f'Invalid {field} for {key!r}')
             if value is not None:

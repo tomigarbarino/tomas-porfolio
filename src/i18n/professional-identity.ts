@@ -21,6 +21,7 @@ export const professionalIdentity = {
     linkedin: "https://www.linkedin.com/in/tomas-garbarino/",
     github: "https://github.com/tomigarbarino",
   },
+  contactEmail: "tomasgarbarino.dev@gmail.com",
   profilePath: "/product-engineering",
   homeDescription: {
     en: "Tomás Garbarino is a Product Engineer at Flock I+D with over five years in software development. Explore applied AI case studies and research.",
@@ -33,6 +34,17 @@ export const professionalIdentity = {
   profileLead: {
     en: "I help turn complex or manual work into product flows people can understand, review and use. My work connects discovery, scope, implementation and validation across interfaces, backend logic and AI integrations.",
     es: "Ayudo a convertir tareas complejas o manuales en flujos de producto que las personas puedan entender, revisar y usar. Mi trabajo conecta relevamiento, alcance, implementación y validación, desde las interfaces hasta la lógica de backend y las integraciones de IA.",
+  },
+} as const;
+
+export const teamProjectExperience = {
+  agora: {
+    en: "In my work on the team, I use multi-agent systems, retrieval-augmented generation (RAG), AI evaluations, tracing, observability and voice agents.",
+    es: "En mi trabajo dentro del equipo uso sistemas multiagente, generación aumentada por recuperación (RAG), evaluaciones de IA, trazas, observabilidad y agentes de voz.",
+  },
+  trainly: {
+    en: "In my work on the team, I use retrieval-augmented generation (RAG), AI evaluations, tracing and observability.",
+    es: "En mi trabajo dentro del equipo uso generación aumentada por recuperación (RAG), evaluaciones de IA, trazas y observabilidad.",
   },
 } as const;
 

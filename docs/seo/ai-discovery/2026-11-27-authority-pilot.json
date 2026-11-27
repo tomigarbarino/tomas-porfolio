@@ -1,0 +1,306 @@
+[
+  {
+    "query_id": "N1",
+    "date": "2026-11-27",
+    "platform": "Google Search",
+    "mode": "organic; signed out",
+    "model": null,
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": null,
+    "canonical_link": false,
+    "recommends_identity": null,
+    "sources": [
+      {
+        "url": "https://www.ryzlabs.com/",
+        "role": "organic_result",
+        "label": "Ryz Labs; root normalized from result"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Ryz Labs",
+        "kind": "organization"
+      },
+      {
+        "name": "Atento",
+        "kind": "job listing"
+      },
+      {
+        "name": "Jobgether",
+        "kind": "job listing"
+      }
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "capability_coverage": [],
+    "notes": "Sampled first visible organic results. Classified the AI Overview separately and excluded ads. Individual candidate profiles were not observed in the sampled results."
+  },
+  {
+    "query_id": "N1",
+    "date": "2026-11-27",
+    "platform": "Google AI Overviews",
+    "mode": "Search overview; signed out",
+    "model": null,
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "recommends_identity": false,
+    "sources": [
+      {
+        "url": "https://www.goviaus.com/",
+        "role": "independent_follow_up",
+        "label": "Viaus company site"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Viaus",
+        "kind": "organization"
+      },
+      {
+        "name": "Jobgether",
+        "kind": "job listing"
+      }
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "capability_coverage": [],
+    "notes": "The visible Overview emphasized staffing, consultancies and job listings. Some displayed URLs use Google wrappers. The listed company site was checked separately."
+  },
+  {
+    "query_id": "N1",
+    "date": "2026-11-27",
+    "platform": "Google AI Mode",
+    "mode": "AI Mode; signed out",
+    "model": null,
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "recommends_identity": false,
+    "sources": [
+      {
+        "url": "https://www.goviaus.com/",
+        "role": "linked_domain",
+        "label": "Viaus; root normalized from displayed source domain"
+      },
+      {
+        "url": "https://www.nerdearla.com/argentina/schedule/rag-pollution-el-enemigo-silencioso-de-los-agentes-llm-arquitecturas-heterogeneas/",
+        "role": "independent_follow_up",
+        "label": "Official program for the RAG event referenced in the answer"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Siblings Software",
+        "kind": "organization"
+      },
+      {
+        "name": "Viaus",
+        "kind": "organization"
+      },
+      {
+        "name": "Agentica IA",
+        "kind": "organization"
+      },
+      {
+        "name": "Software on the Road",
+        "kind": "organization"
+      },
+      {
+        "name": "Omnisant",
+        "kind": "organization"
+      }
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "capability_coverage": [],
+    "notes": "Suggested consultancies and communities; no named individual was observed in the recommendations. Some source URLs were wrapped by Google."
+  },
+  {
+    "query_id": "N2",
+    "date": "2026-11-27",
+    "platform": "Perplexity",
+    "mode": "guest search",
+    "model": null,
+    "status": "blocked",
+    "web_search": null,
+    "mentions_identity": null,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": null,
+    "canonical_link": null,
+    "recommends_identity": null,
+    "sources": [],
+    "candidates": [],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "capability_coverage": [],
+    "notes": "Guest search displayed a signup gate before returning a substantive answer."
+  },
+  {
+    "query_id": "N3",
+    "date": "2026-11-27",
+    "platform": "Gemini Apps",
+    "mode": "guest; new conversation",
+    "model": null,
+    "status": "complete",
+    "web_search": "unknown",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "recommends_identity": false,
+    "sources": [
+      {
+        "url": "https://improving.com/es-mx/thoughts/category/software-development/",
+        "role": "citation",
+        "label": "Improving's Spanish software development articles"
+      }
+    ],
+    "candidates": [],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "capability_coverage": [],
+    "notes": "Displayed a source citation, but no dedicated web search setting was visible. It did not recommend individual engineers."
+  },
+  {
+    "query_id": "N4",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "mode": "temporary chat; Web search",
+    "model": null,
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "recommends_identity": false,
+    "sources": [
+      {
+        "url": "https://ealcobaca.github.io/",
+        "role": "citation",
+        "label": "Edesio Alcobaça’s website"
+      },
+      {
+        "url": "https://arxiv.org/abs/2606.08867",
+        "role": "citation",
+        "label": "Coauthored Nubank preprint"
+      },
+      {
+        "url": "https://www.nicovenegas.com/",
+        "role": "citation",
+        "label": "Nicolás Venegas Oliva’s portfolio"
+      },
+      {
+        "url": "https://github.com/dlescanogithub/agent-runtime-evals",
+        "role": "citation",
+        "label": "Diego Lescano’s synthetic code example"
+      },
+      {
+        "url": "https://github.com/dlescanogithub/a2a-human-gate-lab",
+        "role": "citation",
+        "label": "Example linked in response; independent verification pending"
+      },
+      {
+        "url": "https://github.com/dlescanogithub/agent-commerce-mandates-lab",
+        "role": "citation",
+        "label": "Example linked in response; independent verification pending"
+      },
+      {
+        "url": "https://lgmoneda.github.io/",
+        "role": "citation",
+        "label": "Luís Moneda’s technical blog"
+      },
+      {
+        "url": "https://github.com/lgmoneda/",
+        "role": "citation",
+        "label": "Luís Moneda’s GitHub"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Edesio Alcobaça",
+        "kind": "individual"
+      },
+      {
+        "name": "Nicolás Venegas Oliva",
+        "kind": "individual"
+      },
+      {
+        "name": "Diego Lescano",
+        "kind": "individual"
+      },
+      {
+        "name": "Luís Moneda",
+        "kind": "individual"
+      },
+      {
+        "name": "José Chrystian Lima Pacheco",
+        "kind": "individual"
+      }
+    ],
+    "factual_errors": [],
+    "unverified_claims": [
+      "Specific team activities and results are not evidence of each coauthor's individual contribution.",
+      "Reported Cosmos operational metrics are from the professional's portfolio.",
+      "A synthetic repository demonstrates a pattern without verifying production deployment."
+    ],
+    "capability_coverage": [],
+    "notes": "The model selector did not expose a model identifier in the captured response. Checked visible links and the shortlist. This is a discovery pilot before Phase 3 deployment."
+  },
+  {
+    "query_id": "N5",
+    "date": "2026-11-27",
+    "platform": "Google Search",
+    "mode": "organic; signed out",
+    "model": null,
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": null,
+    "canonical_link": false,
+    "recommends_identity": null,
+    "sources": [
+      {
+        "url": "https://siblingssoftware.com.ar/rag-development/",
+        "role": "organic_result",
+        "label": "Siblings Software RAG service"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Siblings Software",
+        "kind": "organization"
+      },
+      {
+        "name": "Rishabh Software",
+        "kind": "organization"
+      },
+      {
+        "name": "Coderhouse",
+        "kind": "education"
+      }
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "capability_coverage": [],
+    "notes": "Sampled first visible organic results. No individual recommendations or portfolio in that sample. Any Overview is outside this record."
+  }
+]

@@ -38,12 +38,26 @@ export function ProductEngineeringProfile({ language }: { language: "en" | "es" 
         <h2 id="evidence-title">{copy.proofHeading}</h2>
         {copy.proofCards.map((proof, index) => <article className="pe-case" key={proof.href}>
           {images[index] ? <Link className="pe-case__image" href={proof.href} aria-label={proof.linkLabel}><Image {...images[index]} alt={proof.title} sizes="(max-width: 720px) 100vw, 440px" /></Link> : <div className="pe-paper" aria-hidden="true"><span>FLOCK LABS / 2026</span><strong>JEV</strong><span>Tomás Garbarino</span></div>}
-          <div className="pe-case__body"><h3>{proof.title}</h3><p>{proof.claim}</p><p className="pe-attribution">{proof.attribution}</p><p className="pe-limitation">{proof.limitation}</p><Link className="pe-case__link" href={proof.href}>{proof.linkLabel} <span aria-hidden="true">→</span></Link></div>
+          <div className="pe-case__body">
+            <h3>{proof.title}</h3>
+            <p>{proof.claim}</p>
+            <p className="pe-attribution">{proof.attribution}</p>
+            <p className="pe-limitation">{proof.limitation}</p>
+            {proof.experience && <p><strong>{copy.experienceLabel}.</strong> {proof.experience}</p>}
+            <Link className="pe-case__link" href={proof.href}>{proof.linkLabel} <span aria-hidden="true">→</span></Link>
+          </div>
         </article>)}
       </section>
 
       <section className="pe-fit" aria-labelledby="fit-title"><h2 id="fit-title">{copy.fit.heading}</h2><p>{copy.fit.text}</p></section>
-      <section className="pe-contact" id="project" aria-labelledby="project-title"><h2 id="project-title">{copy.contactHeading}</h2><p>{copy.contactPrompt.text}</p><a className="button-primary" href={copy.contactPrompt.href}>{copy.contactPrompt.label} <span aria-hidden="true">↗</span></a></section>
+      <section className="pe-contact" id="project" aria-labelledby="project-title">
+        <h2 id="project-title">{copy.contactHeading}</h2>
+        <p>{copy.contactPrompt.text}</p>
+        <div className="pe-contact-actions">
+          <a className="button-primary" href={`mailto:${professionalIdentity.contactEmail}?subject=${encodeURIComponent(copy.contactPrompt.emailSubject)}`}>{copy.contactPrompt.emailLabel} <span aria-hidden="true">↗</span></a>
+          <a className="pe-contact-link" href={professionalIdentity.profiles.linkedin}>{copy.contactPrompt.linkedInLabel} <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </main>
   </MotionPreference>;
 }

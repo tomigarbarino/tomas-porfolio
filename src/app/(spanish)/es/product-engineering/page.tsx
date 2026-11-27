@@ -5,5 +5,9 @@ import { professionalIdentity } from "@/i18n/professional-identity";
 import { languagePaths } from "@/i18n/routes";
 
 const copy = productEngineeringProfile.es;
-export const metadata = contentPageMetadata({ path: languagePaths(professionalIdentity.profilePath).es, title: `${copy.title} | ${professionalIdentity.name}`, description: copy.description, language: "es" });
+const title = `${copy.title} | ${professionalIdentity.name}`;
+export const metadata = {
+  ...contentPageMetadata({ path: languagePaths(professionalIdentity.profilePath).es, title, description: copy.description, language: "es" }),
+  title: { absolute: title },
+};
 export default function Page() { return <ProductEngineeringProfile language="es" />; }

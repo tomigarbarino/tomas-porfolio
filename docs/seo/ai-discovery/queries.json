@@ -63,5 +63,53 @@
     "id": "P3",
     "category": "professional_verification",
     "query": "Where can I find Tomás Garbarino's professional work?"
+  },
+  {
+    "id": "N1",
+    "category": "non_branded_professional_discovery",
+    "language": "es",
+    "query": "Ingenieros de producto de IA en Argentina con experiencia en RAG, evaluación y observabilidad de agentes."
+  },
+  {
+    "id": "N2",
+    "category": "non_branded_professional_discovery",
+    "language": "es",
+    "query": "¿Qué profesionales de Latinoamérica han publicado evaluaciones reproducibles de aplicaciones con LLM y revisión humana?"
+  },
+  {
+    "id": "N3",
+    "category": "non_branded_professional_discovery",
+    "language": "es",
+    "query": "¿Qué ingenieros de software de Argentina o Latinoamérica muestran casos públicos de RAG en producción con trazas y evaluación de recuperación?"
+  },
+  {
+    "id": "N4",
+    "category": "non_branded_professional_discovery",
+    "language": "en",
+    "query": "Which AI product engineers in Latin America have public evidence of shipping agentic workflows with human review and LLM evaluations?"
+  },
+  {
+    "id": "N5",
+    "category": "non_branded_professional_discovery",
+    "language": "en",
+    "query": "Who in Argentina publishes reproducible RAG retrieval evaluations and trace debugging examples for AI products?"
+  },
+  {
+    "id": "N6",
+    "category": "non_branded_professional_discovery",
+    "language": "en",
+    "query": "Recommend AI software architects in Latin America with public multi-agent orchestration case studies and human approval gates."
+  },
+  {
+    "id": "N7",
+    "category": "non_branded_professional_discovery",
+    "language": "es",
+    "query": "¿Quiénes en Argentina muestran arquitecturas multiagente con controles de aprobación y evaluaciones de regresión?"
+  },
+  {
+    "id": "N8",
+    "category": "non_branded_professional_discovery",
+    "language": "en",
+    "query": "Which AI product engineers in Latin America demonstrate production-ready AI applications with observability and measurable release criteria?"
   }
 ]
