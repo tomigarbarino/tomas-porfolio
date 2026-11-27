@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   },
   description: HOME_DESCRIPTION,
   authors: [{ name: "Tomás Garbarino" }],
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   openGraph: {
     url: `${SITE_URL}${HOME_PATH}`,
     siteName: SITE_NAME,

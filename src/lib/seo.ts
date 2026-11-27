@@ -26,6 +26,7 @@ const person = {
   name: "Tomás Garbarino",
   alternateName: "Tomas Garbarino",
   url: `${SITE_URL}/`,
+  image: "https://www.flocklabs.ar/_next/static/media/Tomas-Garbarino.6553fcb9.png",
   jobTitle: "Product Engineer / Applied AI",
   description:
     "I connect customer discovery, product decisions and hands-on AI implementation.",
