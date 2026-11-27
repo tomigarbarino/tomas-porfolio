@@ -18,7 +18,7 @@ export default function OrquestadorPage() {
     <MotionPreference>
       <a className="skip-link" href="#orquestador-main">Skip to project case</a>
       <SiteHeader context="case" backHref="/#work" />
-      <main id="orquestador-main" className="orq-case">
+      <main id="orquestador-main" className="orq-case" data-portfolio-case>
         <header className="orq-case__hero">
           <p className="eyebrow">FLOCK AI DAY CHALLENGE / PRODUCT DESIGN + ENGINEERING / 2026</p>
           <h1>Your next progress update.<br /><span>With the evidence attached.</span></h1>

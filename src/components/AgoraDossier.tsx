@@ -118,7 +118,7 @@ function CandidateFrame({ design, hero = false }: { design: typeof designs[numbe
 export function AgoraDossier() {
   return <MotionPreference><AmbientMotion /><ScrollMotion />
     <a className="skip-link" href="#overview">Skip to Agora case study</a>
-    <main id="main" className="ad">
+    <main id="main" className="ad" data-portfolio-case>
       <div className="portfolio-backdrop" aria-hidden="true" />
       <AgoraAtmosphere />
       <SiteHeader context="case" backHref="/#agora" />

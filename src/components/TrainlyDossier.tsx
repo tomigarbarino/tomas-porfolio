@@ -31,7 +31,7 @@ function EvidenceFrame({ id, image, title, alt, width, height, priority = false 
 export function TrainlyDossier() {
   return <MotionPreference><AmbientMotion /><ScrollMotion />
     <a className="skip-link" href="#case-content">Skip to case study</a>
-    <main id="main" className="td">
+    <main id="main" className="td" data-portfolio-case>
       <div className="portfolio-backdrop" aria-hidden="true" />
       <TrainlyCaseMotion />
       <SiteHeader context="case" />
