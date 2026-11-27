@@ -11,6 +11,7 @@ La aplicación ya usaba App Router y entregaba HTML rastreable y contenido bilin
 - Entidad `Person` común con `ProfilePage` y `WebSite`. Las narrativas de casos y el artículo JEV referencian la misma entidad de autor. El artículo incorpora BreadcrumbList de la navegación visible. La fecha del estudio se atribuye a su publicación original.
 - El README y el enlace del PDF de CV apuntan al dominio propio. Los visores de figuras preservan su meta `noindex, follow`. El build renderiza estáticamente las 14 páginas del sitemap.
 - Search Console verificó la propiedad del dominio mediante TXT y leyó 14 URLs del sitemap. Confirmó solicitudes de indexación para la home EN/ES, el perfil profesional inglés, JEV, Agora y Trainly. La indexación y el canonical elegido por Google se registran cuando haya datos.
+- El host histórico se verificó como prefijo de URL mediante una etiqueta HTML servida en la home de destino. El asistente de Google aceptó el 308 y confirmó el cambio de dirección el 27/11/2026. [Estado del traslado](https://search.google.com/search-console/settings/change-address?resource_id=https%3A%2F%2Ftomas-garbarino.vercel.app%2F).
 
 ## Evidencia de producción
 
