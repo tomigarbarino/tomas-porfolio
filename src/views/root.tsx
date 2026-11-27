@@ -36,7 +36,13 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     images: [HOME_SOCIAL_IMAGE],
   },
-  icons: { icon: ["/favicon.ico", "/icon.svg"], apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon.svg?v=tg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png?v=tg", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = {

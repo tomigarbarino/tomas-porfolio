@@ -3,7 +3,7 @@
   "name": "Tomás Garbarino · Portfolio",
   "icons": [
     {
-      "src": "favicon.svg",
+      "src": "icon.svg?v=tg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -23,6 +23,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#09090c",
-  "background_color": "#09090c"
+  "theme_color": "#080909",
+  "background_color": "#080909"
 }

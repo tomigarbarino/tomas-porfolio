@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#080909"/><text x="7" y="44" font-family="monospace" font-size="35" font-weight="bold" fill="#f4ff54">TG</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="4" fill="#080909"/>
+  <path fill="#f2efde" d="M4 6h10v4h-3v12H7V10H4z M16 8l2-2h8l2 2v2h-8v8h4v-2h-2v-4h6v8l-2 2h-8l-2-2z"/>
+  <path fill="#f4ff54" d="M22 24h6v2h-6z"/>
+</svg>
