@@ -6,6 +6,7 @@ from contextlib import closing
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
 SITE = 'https://tomasgarbarino.com'
@@ -18,6 +19,9 @@ PAIRS = {
 LEGACY = {'/en': '/', '/trainly': '/en/trainly', '/trainyl': '/en/trainly', '/agora': '/en/agora'}
 XML_ALTERNATE = '{http://www.w3.org/1999/xhtml}link'
 UNKNOWN = '/route-that-does-not-exist'
+SEARCH_AGENTS = ('Googlebot', 'bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot',
+                 'Perplexity-User', 'Claude-SearchBot', 'Claude-User')
+TRAINING_AGENTS = ('GPTBot', 'ClaudeBot')
 
 
 def normalize_home(url):
@@ -83,6 +87,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url', default='http://localhost:3000')
     parser.add_argument('--report', default='output/portfolio-domain-seo/routes.json')
+    parser.add_argument('--crawler-audit', action='store_true', help='Send additional HTTP probes with search user-agent labels.')
     args = parser.parse_args()
     base = urlparse(args.base_url)
     local = base.scheme == 'http' and base.hostname in ('localhost', '127.0.0.1')
@@ -93,9 +98,9 @@ def main():
     def check(name, passed, **evidence):
         checks.append({'check': name, 'passed': bool(passed), **evidence})
 
-    def get(path, alias=None):
+    def get(path, alias=None, agent='PortfolioSearchVerification/2.0'):
         hostname = base.hostname if local or not alias else alias
-        headers = {'User-Agent': 'PortfolioSearchVerification/2.0'}
+        headers = {'User-Agent': agent}
         if local and alias:
             headers['Host'] = alias
         client = http.client.HTTPSConnection if base.scheme == 'https' else http.client.HTTPConnection
@@ -158,8 +163,28 @@ def main():
         expected = 404 if path in ('/404', '/es/404') else 200  # Deliberate 404 game entry points.
         check(path + ' internal reference', status == expected, status=status, expected=expected)
     status, _, raw = get('/robots.txt')
-    check('robots.txt', status == 200 and f'Sitemap: {SITE}/sitemap.xml' in raw.decode()
-          and 'Allow: /' in raw.decode())
+    robots = RobotFileParser()
+    robots.parse(raw.decode().splitlines())
+    check('robots.txt', status == 200 and robots.site_maps() == [SITE + '/sitemap.xml'])
+    for agent in (*SEARCH_AGENTS, *TRAINING_AGENTS):
+        expected = agent in SEARCH_AGENTS
+        check(agent + ' robots policy', all(robots.can_fetch(agent, SITE + path) == expected for path in routes))
+    if args.crawler_audit:
+        pages = ('/', '/product-engineering', '/writing/jev', '/robots.txt', '/sitemap.xml')
+        for agent in SEARCH_AGENTS:
+            for path in pages:
+                code, headers, payload = get(path, agent=agent)
+                head = Head()
+                if path in routes:
+                    head.feed(payload.decode('utf-8'))
+                preview = ''.join((headers.get('x-robots-tag', '') + head.meta.get('robots', '')).lower().split())
+                check(agent + ' ' + path + ' HTTP probe',
+                      code == 200 and headers.get('x-vercel-mitigated') is None
+                      and not any(directive in preview for directive in ('noindex', 'nosnippet', 'max-snippet:0'))
+                      and (path not in routes or
+                           (head.h1 == 1 and list(map(normalize_home, head.canonicals)) == [SITE + path])),
+                      status=code, cache=headers.get('x-vercel-cache'), robots_header=headers.get('x-robots-tag'),
+                      content_type=headers.get('content-type'))
     status, _, raw = get('/sitemap.xml')
     sitemap = ElementTree.fromstring(raw)
     urls = sitemap.findall('{*}url')

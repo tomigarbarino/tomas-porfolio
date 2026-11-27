@@ -1,5 +1,12 @@
 # Historial SEO
 
+## 2026-11-27 · Descubrimiento GEO y AEO
+
+- Fuente de identidad y evidencias compartida por metadata, biografía técnica y JSON-LD. Se conserva el diseño del portfolio.
+- Opt-out de GPTBot y ClaudeBot y validación HTTP de ocho agentes de búsqueda o recuperación.
+- Propiedad de Bing verificada por DNS y sitemap enviado. Protocolo de 13 consultas y primera medición en cuatro superficies.
+- [Estrategia GEO](GEO_STRATEGY.md), [mapa de entidad](ENTITY_MAP.md), [rastreo](AI_CRAWLERS.md) y [línea base](AI_DISCOVERY_BASELINE.md).
+
 ## 2026-11-27 · Dominio propio y entidad profesional
 
 - Configuración de `tomasgarbarino.com` y `www` en el proyecto de producción existente.

@@ -5,11 +5,13 @@ import { MotionPreference } from "./MotionPreference";
 import { StructuredData } from "./StructuredData";
 import { productEngineeringProfile } from "@/content/product-engineering-profile";
 import { profilePageStructuredData } from "@/lib/seo";
+import { languagePaths } from "@/i18n/routes";
+import { professionalIdentity } from "@/i18n/professional-identity";
 import "./product-engineering-profile.css";
 
 export function ProductEngineeringProfile({ language }: { language: "en" | "es" }) {
   const copy = productEngineeringProfile[language];
-  const path = language === "es" ? "/es/product-engineering" : "/product-engineering";
+  const path = languagePaths(professionalIdentity.profilePath)[language];
   const images = [
     { src: "/media/agora/agora-03-evidencia-por-requisito.png", width: 1440, height: 900 },
     { src: "/media/trainly/trainly-02-plan-decision-bloqueante@2x.png", width: 2880, height: 1800 },

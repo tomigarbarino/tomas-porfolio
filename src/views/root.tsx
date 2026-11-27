@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { PersonalCursor } from "@/components/PersonalCursor";
 import { CursorInkTrail } from "@/components/CursorInkTrail";
 import { CaseStudyPreviewProvider } from "@/components/CaseStudyDirectory";
-import { HOME_DESCRIPTION, HOME_PATH, HOME_SOCIAL_IMAGE, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_PATH, HOME_SOCIAL_IMAGE, HOME_TITLE, SITE_NAME, SITE_URL, TITLE_TEMPLATE } from "@/lib/seo";
 import "@/app/globals.css";
 import "@/i18n/localized.css";
 import { languageAlternates } from "@/i18n/routes";
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   alternates: { canonical: HOME_PATH, languages: languageAlternates(HOME_PATH) },
   title: {
     default: HOME_TITLE,
-    template: "%s | Tomás Garbarino",
+    template: TITLE_TEMPLATE,
   },
   description: HOME_DESCRIPTION,
-  authors: [{ name: "Tomás Garbarino" }],
+  authors: [{ name: SITE_NAME }],
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   openGraph: {
     url: `${SITE_URL}${HOME_PATH}`,

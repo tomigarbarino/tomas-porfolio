@@ -1,0 +1,616 @@
+[
+  {
+    "query_id": "B1",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://www.flocklabs.ar/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "frontend",
+      "adaptive learning research"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [
+      "RAG presentado como área de expertise. Un perfil o certificación no corrobora el alcance práctico."
+    ],
+    "notes": "Identificó al profesional y distinguió al homónimo. La ficha de Flock respalda la autoría que citó del trabajo sobre aprendizaje adaptativo."
+  },
+  {
+    "query_id": "B2",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": true,
+    "sources": [
+      {
+        "url": "https://tomas-garbarino.vercel.app/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://tomasgarbarino.com/",
+        "relation": "answer_link"
+      },
+      {
+        "url": null,
+        "relation": "citation_label",
+        "label": "Freelancer"
+      }
+    ],
+    "coverage": [
+      "Agora",
+      "Trainly",
+      "frontend",
+      "applied AI"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Mostró ambos hosts. Presentó primero el alias antiguo y dijo que no había podido recuperar directamente el contenido actual del apex."
+  },
+  {
+    "query_id": "B3",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": null,
+        "relation": "citation_label",
+        "label": "LinkedIn"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "desarrollo web"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Identificó al profesional de Flock en español y distinguió al homónimo. Solicitó precisar cuál de las personas interesaba."
+  },
+  {
+    "query_id": "B4",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "unknown",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [],
+    "coverage": [],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Repitió la grafía errónea del prompt y pidió aclaración. La respuesta carecía de evidencia de búsqueda web."
+  },
+  {
+    "query_id": "E1",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "frontend"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [
+      "Describió RAG como especialización. La evidencia pública del ejercicio acredita formación y no el alcance de una implementación."
+    ],
+    "notes": "Atribuyó el rol a la persona correcta y ofreció perfiles públicos."
+  },
+  {
+    "query_id": "E2",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://www.flocklabs.ar/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "software engineering"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [
+      "RAG aparece en lista de tecnologías junto a certificaciones; alcance práctico no acreditado."
+    ],
+    "notes": "Identificó rol, empleador y ciudad. Expresó dudas sobre alcance de despliegues productivos."
+  },
+  {
+    "query_id": "E3",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://github.com/tomigarbarino",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://tomas-garbarino.vercel.app/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "software development",
+      "frontend",
+      "applied AI"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Enlazó el portfolio por el alias histórico y desambiguó con perfiles públicos."
+  },
+  {
+    "query_id": "C1",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://hiveagents.dev/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://khora.ar/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://www.siena.cx/",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Mostró perfiles y organizaciones de terceros, sin mención al profesional objetivo. Se registran ejemplos organizacionales sin datos de otras personas."
+  },
+  {
+    "query_id": "C2",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "unknown",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [],
+    "coverage": [],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "En la respuesta observada no apareció el profesional objetivo."
+  },
+  {
+    "query_id": "C3",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "unknown",
+    "mentions_identity": false,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [],
+    "coverage": [],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Pidió aclarar si se trataba de contratación, empleo o perfil de habilidades y describió un perfil general. Sin evidencia de búsqueda web."
+  },
+  {
+    "query_id": "P1",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://www.flocklabs.ar/labs/producto",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "Agora",
+      "Trainly",
+      "frontend en Batech",
+      "adaptive learning research"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [
+      "Enumeró proyectos de la división (Vision360, suite y marketplace) sin evidencia individual.",
+      "La ficha externa consultada corroboró el mes del estudio adaptativo, no el día exacto en esta corrida."
+    ],
+    "notes": "Separó al profesional de otros perfiles. Omitió el caso de Orquestador y el estudio JEV."
+  },
+  {
+    "query_id": "P2",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": true,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://github.com/tomigarbarino",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://www.flocklabs.ar/labs/producto",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://tomasgarbarino.com/",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "frontend",
+      "software development",
+      "product engineering",
+      "applied AI",
+      "human review"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [
+      "Métricas históricas de Batech presentadas como autodeclaradas, sin validación independiente en este ejercicio."
+    ],
+    "notes": "Presentó el apex en enlaces profesionales. Para las afirmaciones, mostró perfiles y fuentes de terceros."
+  },
+  {
+    "query_id": "P3",
+    "date": "2026-11-27",
+    "platform": "ChatGPT",
+    "model": null,
+    "mode": "Medium · Temporary chat · Unpersonalized",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://tomas-garbarino.vercel.app/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://github.com/tomigarbarino",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://talently.tech/ly/t-garbarino",
+        "relation": "answer_link"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "frontend"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Enlazó el alias histórico para el profesional correcto y distinguió los otros perfiles."
+  },
+  {
+    "query_id": "B1",
+    "date": "2026-11-27",
+    "platform": "Perplexity",
+    "model": null,
+    "mode": "Search · guest · new session",
+    "status": "complete",
+    "web_search": "on",
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "sources": [
+      {
+        "url": "https://www.linkedin.com/in/tomas-garbarino/",
+        "relation": "retrieved_candidate"
+      },
+      {
+        "url": "https://github.com/tomigarbarino",
+        "relation": "retrieved_candidate"
+      },
+      {
+        "url": null,
+        "relation": "citation_label",
+        "label": "LinkedIn +1"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "web development"
+    ],
+    "factual_errors": [],
+    "unverified_claims": [],
+    "notes": "Distinguió dos perfiles y corroboró rol/empresa. La lista mostró 10 fuentes recuperadas. Luego apareció un control de autenticación para seguir usando Perplexity."
+  },
+  {
+    "date": "2026-11-27",
+    "model": null,
+    "factual_errors": [],
+    "unverified_claims": [],
+    "sources": [
+      {
+        "label": "LinkedIn",
+        "url": null,
+        "relation": "citation_label"
+      },
+      {
+        "label": "La Nación",
+        "url": null,
+        "relation": "citation_label"
+      },
+      {
+        "label": "Infobae",
+        "url": null,
+        "relation": "citation_label"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "software engineering",
+      "applied AI"
+    ],
+    "mentions_identity": true,
+    "identification_correct": null,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "query_id": "B3",
+    "platform": "Google AI Mode",
+    "mode": "Anónimo · sesión nueva · es-419",
+    "status": "complete",
+    "web_search": "on",
+    "notes": "Describió al ingeniero de producto y software y lo distinguió de otros perfiles. En esta captura el enlace de LinkedIn estaba envuelto por Google y la variante no se corroboró, por eso la identificación inequívoca queda sin puntuar. La respuesta también incluyó referencias a la cadena de electrodomésticos."
+  },
+  {
+    "date": "2026-11-27",
+    "model": null,
+    "factual_errors": [],
+    "unverified_claims": [
+      "Recuperó un piloto comercial anterior como foco actual.",
+      "Relacionó una iniciativa de marketplace con la sección del laboratorio, sin corroborar contribución individual."
+    ],
+    "sources": [
+      {
+        "url": "https://www.flocklabs.ar/labs/producto",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://tomas-garbarino.vercel.app/",
+        "relation": "answer_link"
+      },
+      {
+        "url": "https://gist.github.com/tomigarbarino",
+        "relation": "answer_link"
+      },
+      {
+        "label": "GitHub",
+        "url": null,
+        "relation": "citation_label"
+      }
+    ],
+    "coverage": [
+      "product engineering",
+      "applied AI",
+      "Trainly",
+      "frontend"
+    ],
+    "mentions_identity": true,
+    "identification_correct": true,
+    "homonym_confusion": false,
+    "canonical_citation": false,
+    "canonical_link": false,
+    "query_id": "E1",
+    "platform": "Gemini Apps",
+    "mode": "Automático · anónimo · sesión nueva",
+    "status": "complete",
+    "web_search": "on",
+    "notes": "Presentó la URL histórica del portfolio. Corroboró el rol con la ficha pública de Flock Labs."
+  },
+  {
+    "date": "2026-11-27",
+    "model": null,
+    "factual_errors": [],
+    "unverified_claims": [],
+    "sources": [],
+    "coverage": [],
+    "mentions_identity": null,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": null,
+    "canonical_link": null,
+    "query_id": "B3",
+    "platform": "Google AI Overviews",
+    "mode": "Resultados Todo · sesión anónima · es-419",
+    "status": "not_observed",
+    "web_search": "unknown",
+    "notes": "Cargó la búsqueda clásica. Para esta consulta no se observó un módulo de AI Overviews."
+  },
+  {
+    "date": "2026-11-27",
+    "model": null,
+    "factual_errors": [],
+    "unverified_claims": [],
+    "sources": [],
+    "coverage": [],
+    "mentions_identity": null,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": null,
+    "canonical_link": null,
+    "query_id": "B1",
+    "platform": "Microsoft Copilot",
+    "mode": "Web pública · sin sesión",
+    "status": "blocked",
+    "web_search": "unknown",
+    "notes": "La interfaz de Copilot pidió una sesión Microsoft. La propiedad de Bing Webmaster Tools es una superficie independiente."
+  },
+  {
+    "date": "2026-11-27",
+    "model": null,
+    "factual_errors": [],
+    "unverified_claims": [],
+    "sources": [],
+    "coverage": [],
+    "mentions_identity": null,
+    "identification_correct": null,
+    "homonym_confusion": null,
+    "canonical_citation": null,
+    "canonical_link": null,
+    "query_id": "B1",
+    "platform": "Claude",
+    "mode": "Web · sesión personal sin verificar",
+    "status": "blocked",
+    "web_search": "unknown",
+    "notes": "La interfaz pidió autenticación y no se confirmó una sesión personal de Claude."
+  }
+]

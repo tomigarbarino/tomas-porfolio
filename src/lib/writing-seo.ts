@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { languageAlternates } from "@/i18n/routes";
+import { professionalEvidence, professionalIdentity } from "@/i18n/professional-identity";
 import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "./seo";
 import { JEV_PUBLICATION } from "./publications";
 
@@ -25,7 +26,7 @@ export function writingMetadata(article: boolean): Metadata {
 
 export function writingStructuredData(article: boolean) {
   const url = `${SITE_URL}${article ? articlePath : writingPath}`;
-  const author = { "@type": "Person", "@id": PERSON_ID, name: JEV_PUBLICATION.author, url: `${SITE_URL}/` };
+  const author = { "@type": "Person", "@id": PERSON_ID, name: professionalIdentity.name, url: professionalIdentity.url };
   const shared = {
     url,
     name: article ? articleTitle : writingTitle,
@@ -54,7 +55,7 @@ export function writingStructuredData(article: boolean) {
         mainEntityOfPage: url,
         image: `${SITE_URL}${articleImage.url}`,
         encoding: { "@type": "MediaObject", contentUrl: `${SITE_URL}/documents/jev-agora-research.pdf`, encodingFormat: "application/pdf", inLanguage: "es" },
-        citation: { "@type": "CreativeWork", name: JEV_PUBLICATION.title, url: `${SITE_URL}${JEV_PUBLICATION.documentUrl}`, inLanguage: "es", datePublished: JEV_PUBLICATION.publishedAt, author },
+        citation: { "@type": "CreativeWork", name: JEV_PUBLICATION.title, url: `${SITE_URL}${JEV_PUBLICATION.documentUrl}`, sameAs: professionalEvidence.jev.publication, inLanguage: "es", datePublished: JEV_PUBLICATION.publishedAt, author },
       },
       {
         "@type": "BreadcrumbList",

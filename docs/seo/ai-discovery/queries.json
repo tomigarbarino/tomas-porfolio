@@ -1,0 +1,67 @@
+[
+  {
+    "id": "B1",
+    "category": "branded_discovery",
+    "query": "Who is Tomás Garbarino?"
+  },
+  {
+    "id": "B2",
+    "category": "branded_discovery",
+    "query": "Tomás Garbarino portfolio."
+  },
+  {
+    "id": "B3",
+    "category": "branded_discovery",
+    "query": "¿Quién es Tomás Garbarino?"
+  },
+  {
+    "id": "B4",
+    "category": "branded_discovery",
+    "query": "Tomás Gabarino."
+  },
+  {
+    "id": "E1",
+    "category": "entity_disambiguation",
+    "query": "Tomás Garbarino Product Engineer."
+  },
+  {
+    "id": "E2",
+    "category": "entity_disambiguation",
+    "query": "Tomás Garbarino Applied AI."
+  },
+  {
+    "id": "E3",
+    "category": "entity_disambiguation",
+    "query": "Tomás Garbarino software developer Argentina."
+  },
+  {
+    "id": "C1",
+    "category": "capability_discovery",
+    "query": "Product Engineers specializing in agentic AI systems in Argentina."
+  },
+  {
+    "id": "C2",
+    "category": "capability_discovery",
+    "query": "AI Engineers with experience in multi-agent architectures and evaluation systems."
+  },
+  {
+    "id": "C3",
+    "category": "capability_discovery",
+    "query": "Product Engineers experienced in RAG and AI observability."
+  },
+  {
+    "id": "P1",
+    "category": "professional_verification",
+    "query": "What projects has Tomás Garbarino worked on?"
+  },
+  {
+    "id": "P2",
+    "category": "professional_verification",
+    "query": "What is Tomás Garbarino's technical background?"
+  },
+  {
+    "id": "P3",
+    "category": "professional_verification",
+    "query": "Where can I find Tomás Garbarino's professional work?"
+  }
+]

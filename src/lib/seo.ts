@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { languageAlternates } from "@/i18n/routes";
+import { languageAlternates, languagePaths } from "@/i18n/routes";
 import { SITE_URL } from "@/i18n/site";
+import { professionalCapabilities, professionalEvidence, professionalIdentity } from "@/i18n/professional-identity";
 
 export { SITE_URL } from "@/i18n/site";
 export const HOME_PATH = "/";
-const RESEARCH_PATH = "/writing/jev";
-export const SITE_NAME = "Tomás Garbarino";
-export const HOME_TITLE = "Tomás Garbarino — Product Engineer & Applied AI";
-export const PERSON_ID = `${SITE_URL}/#person`;
+export const HOME_LANGUAGE = HOME_PATH.startsWith("/es") ? "es" : "en";
+const RESEARCH_PATH = languagePaths(professionalEvidence.jev.path)[HOME_LANGUAGE];
+export const SITE_NAME = professionalIdentity.name;
+export const HOME_TITLE = `${SITE_NAME} — ${professionalIdentity.titleRole[HOME_LANGUAGE]}`;
+export const TITLE_TEMPLATE = ["%s", SITE_NAME].join(" | ");
+export const PERSON_ID = professionalIdentity.id;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export const HOME_DESCRIPTION =
-  "Tomás Garbarino is a Product Engineer at Flock I+D with over five years in software development. Explore applied AI case studies and research.";
+export const HOME_DESCRIPTION = professionalIdentity.homeDescription[HOME_LANGUAGE];
 
 export const HOME_SOCIAL_IMAGE = {
   url: `${SITE_URL}/media/portfolio-home-20261029.jpg`,
@@ -23,19 +25,15 @@ export const HOME_SOCIAL_IMAGE = {
 const person = {
   "@type": "Person",
   "@id": PERSON_ID,
-  name: "Tomás Garbarino",
-  alternateName: "Tomas Garbarino",
-  url: `${SITE_URL}/`,
-  image: "https://www.flocklabs.ar/_next/static/media/Tomas-Garbarino.6553fcb9.png",
-  jobTitle: "Product Engineer / Applied AI",
-  description:
-    "I connect customer discovery, product decisions and hands-on AI implementation.",
-  worksFor: { "@type": "Organization", name: "Flock I+D", url: "https://www.flocklabs.ar/labs/producto" },
-  knowsAbout: ["Product engineering", "Applied AI", "AI evaluation", "Frontend architecture", "Human review of AI decisions"],
-  sameAs: [
-    "https://www.linkedin.com/in/tomas-garbarino/",
-    "https://github.com/tomigarbarino",
-  ],
+  name: professionalIdentity.name,
+  alternateName: professionalIdentity.alternateName,
+  url: professionalIdentity.url,
+  image: professionalIdentity.portrait,
+  jobTitle: professionalIdentity.role,
+  description: professionalIdentity.summary[HOME_LANGUAGE],
+  worksFor: { "@type": "Organization", ...professionalIdentity.employer },
+  knowsAbout: professionalCapabilities.map(capability => capability[HOME_LANGUAGE]),
+  sameAs: Object.values(professionalIdentity.profiles),
 } as const;
 
 const website = {
@@ -49,8 +47,6 @@ const website = {
 
 const cases = {
   orquestador: {
-    path: "/en/orquestador",
-    name: "Orquestador de entregables",
     title: "Orquestador — an AI Day challenge at Flock",
     description: "A challenge built by Tomás Garbarino for Flock’s AI Day: public-source inputs, a recorded local AI run, evidence checks, a blocked unsupported claim and a draft for human review.",
     shareTitle: "Orquestador — Your progress update, with the evidence attached",
@@ -61,8 +57,6 @@ const cases = {
     },
   },
   agora: {
-    path: "/en/agora",
-    name: "Agora",
     title: "Agora — product ownership and applied AI",
     description:
       "Agora case study by Tomás Garbarino at Flock I+D: product ownership, reviewable AI decisions, real interfaces and published JEV evaluation research.",
@@ -79,8 +73,6 @@ const cases = {
       `${SITE_URL}${RESEARCH_PATH}`,
   },
   trainly: {
-    path: "/en/trainly",
-    name: "Trainly",
     title: "Trainly — learning validation system",
     description:
       "Trainly case study by Tomás Garbarino at Flock I+D: product flow, frontend and AI integration connecting structured learning and conversational assessment.",
@@ -128,12 +120,13 @@ export function contentPageMetadata({ path, title, description, language }: Cont
 
 export function caseStudyMetadata(key: CaseStudy): Metadata {
   const item = cases[key];
+  const path = languagePaths(professionalEvidence[key].path)[HOME_LANGUAGE];
   return {
     title: item.title,
     description: item.description,
-    alternates: { canonical: `${SITE_URL}${item.path}`, languages: languageAlternates(item.path) },
+    alternates: { canonical: `${SITE_URL}${path}`, languages: languageAlternates(path) },
     openGraph: {
-      url: `${SITE_URL}${item.path}`,
+      url: `${SITE_URL}${path}`,
       siteName: SITE_NAME,
       title: item.shareTitle,
       description: item.shareDescription,
@@ -171,12 +164,13 @@ export function profilePageStructuredData(path: string, title: string, descripti
 }
 
 export const profileStructuredData = profilePageStructuredData(
-  HOME_PATH, HOME_TITLE, HOME_DESCRIPTION, HOME_PATH.startsWith("/es") ? "es" : "en",
+  HOME_PATH, HOME_TITLE, HOME_DESCRIPTION, HOME_LANGUAGE,
 );
 
 export function caseStudyStructuredData(key: CaseStudy) {
   const item = cases[key];
-  const url = `${SITE_URL}${item.path}`;
+  const evidence = professionalEvidence[key];
+  const url = `${SITE_URL}${languagePaths(evidence.path)[HOME_LANGUAGE]}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -191,7 +185,9 @@ export function caseStudyStructuredData(key: CaseStudy) {
         description: item.description,
         inLanguage: "en",
         author: { "@id": PERSON_ID },
-        about: { "@type": "Thing", name: item.name },
+        about: { "@type": "Thing", name: evidence.name },
+        keywords: professionalCapabilities.filter(capability => capability.evidence.includes(key))
+          .map(capability => capability[HOME_LANGUAGE]),
         mainEntityOfPage: url,
         isPartOf: { "@id": WEBSITE_ID },
         image: `${SITE_URL}${item.image.url}`,

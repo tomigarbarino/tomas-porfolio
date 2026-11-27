@@ -62,7 +62,7 @@ npm start
 
 The project uses Next.js, React, TypeScript, Tailwind CSS, GSAP, and Lenis. The dev and build commands explicitly select Webpack. Vercel is configured for Next.js; legacy portfolio routes redirect to the current pages.
 
-See the [domain migration and SEO audit](docs/seo/AUDIT.md) for the crawl, metadata and production checks.
+See the [domain migration and SEO audit](docs/seo/AUDIT.md) for the crawl, metadata and production checks, and the [generative discovery strategy](docs/seo/GEO_STRATEGY.md) for crawler policy and the repeatable AI search benchmark.
 
 ## Verify and explore the implementation
 

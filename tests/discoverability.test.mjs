@@ -13,18 +13,20 @@ const read = file => readFileSync(path.join(root, file), 'utf8');
 const cache = new Map();
 function load(file) {
   if (cache.has(file)) return cache.get(file);
+  if (file.endsWith('.json')) return JSON.parse(read(file));
   const loadedModule = { exports: {} };
   cache.set(file, loadedModule.exports);
   const js = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const resolve = specifier => {
     const target = specifier.startsWith('@/') ? `src/${specifier.slice(2)}` : path.posix.join(path.posix.dirname(file), specifier);
-    return load(`${target}.ts`);
+    return load(target.endsWith('.json') ? target : `${target}.ts`);
   };
   new Function('require', 'module', 'exports', js)(resolve, loadedModule, loadedModule.exports);
   return loadedModule.exports;
 }
 const seo = load('src/lib/seo.ts');
 const writing = load('src/lib/writing-seo.ts');
+const { professionalCapabilities, professionalEvidence, professionalIdentity } = load('src/i18n/professional-identity.ts');
 const pairs = [
   ['/', '/es'], ['/en/agora', '/es/agora'], ['/en/trainly', '/es/trainly'],
   ['/en/orquestador', '/es/orquestador'], ['/writing', '/es/writing'],
@@ -69,12 +71,19 @@ test('professional entity and case narrative authorship stay distinct', () => {
   const profile = graph.find(item => item['@type'] === 'ProfilePage');
   assert.equal(profile['@id'], `${profile.url}#profile`);
   assert.equal(profile.mainEntity['@id'], person['@id']);
+  assert.equal(person['@id'], professionalIdentity.id);
+  assert.deepEqual(person.knowsAbout, professionalCapabilities.map(capability => capability.en));
+  for (const capability of professionalCapabilities) {
+    assert.ok(capability.evidence.length > 0);
+    assert.ok(capability.evidence.every(key => entries.some(entry => entry.url === absolute(professionalEvidence[key].path))));
+  }
   assert.deepEqual(graph.find(item => item['@type'] === 'WebSite').inLanguage, ['en', 'es']);
   for (const key of ['agora', 'trainly', 'orquestador']) {
     const narrative = seo.caseStudyStructuredData(key)['@graph'].find(item => item['@type'] === 'CreativeWork');
     assert.equal(narrative.author['@id'], person['@id']);
     assert.ok(entries.some(entry => entry.url === narrative.url));
     assert.equal(narrative.mainEntityOfPage, narrative.url);
+    assert.deepEqual(narrative.keywords, professionalCapabilities.filter(capability => capability.evidence.includes(key)).map(capability => capability.en));
     assert.ok(!('aggregateRating' in narrative));
   }
   assert.match(seo.caseStudyMetadata('orquestador').title, /AI Day.*Flock/);
@@ -91,6 +100,7 @@ test('research uses the shared website identity and keeps publication date on th
   assert.equal(article.citation.datePublished, '2026-10-04');
   assert.equal(article.citation.inLanguage, 'es');
   assert.equal(article.encoding.contentUrl, article.citation.url);
+  assert.equal(article.citation.sameAs, professionalEvidence.jev.publication);
   assert.equal(article.datePublished, undefined);
   assert.deepEqual(breadcrumbs.itemListElement.map(item => item.item), [absolute('/writing'), article.url]);
 });
@@ -108,10 +118,10 @@ test('Spanish generated metadata keeps its own canonical and profile ID', t => {
   }
 });
 
-test('robots preserves general crawling without adding a training-specific policy', () => {
+test('robots preserves public search while opting out of independently controlled training crawlers', () => {
   const robots = load('src/app/robots.ts').default();
   assert.deepEqual(robots, {
-    rules: { userAgent: '*', allow: '/' },
+    rules: [{ userAgent: '*', allow: '/' }, { userAgent: ['GPTBot', 'ClaudeBot'], disallow: '/' }],
     sitemap: 'https://tomasgarbarino.com/sitemap.xml',
   });
 });
