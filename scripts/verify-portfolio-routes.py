@@ -15,6 +15,8 @@ PAIRS = {
     '/': '/es', '/en/agora': '/es/agora', '/en/trainly': '/es/trainly',
     '/en/orquestador': '/es/orquestador', '/product-engineering': '/es/product-engineering',
     '/writing': '/es/writing', '/writing/jev': '/es/writing/jev',
+    **{'/research' + suffix: '/es/research' + suffix for suffix in
+       ('', '/ai-evaluation', '/rag-observability', '/multi-agent-architectures', '/astra-orchestration')},
 }
 LEGACY = {'/en': '/', '/trainly': '/en/trainly', '/trainyl': '/en/trainly', '/agora': '/en/agora'}
 XML_ALTERNATE = '{http://www.w3.org/1999/xhtml}link'
@@ -148,6 +150,12 @@ def main():
             crumbs = nodes.get('BreadcrumbList', {}).get('itemListElement', [])
             check(route + ' research author and breadcrumbs', article.get('author', {}).get('@id') == person_id
                   and article.get('url') == canonical and len(crumbs) == 2 and crumbs[-1].get('item') == canonical)
+        elif '/research' in route:
+            kind = 'CollectionPage' if route.endswith('/research') else 'WebPage'
+            record = next((node for node in head.nodes
+                           if node.get('@type') == kind and node.get('url') == canonical), {})
+            check(route + ' research record', record.get('inLanguage') == language
+                  and record.get('isPartOf', {}).get('@id') == SITE + '/#website')
         elif not route.endswith('/writing'):
             check(route + ' case author', nodes.get('CreativeWork', {}).get('author', {}).get('@id') == person_id)
         for value in head.links | head.assets | {head.meta.get('og:image'), head.meta.get('twitter:image')}:
