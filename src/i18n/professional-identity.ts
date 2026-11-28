@@ -9,7 +9,7 @@ export const professionalIdentity = {
   role: "Product Engineer / Applied AI",
   titleRole: {
     en: "Product Engineer & Applied AI",
-    es: "Ingeniería de producto e IA aplicada",
+    es: "Product Engineer e IA aplicada",
   },
   location: "Buenos Aires, Argentina",
   employer: {
@@ -24,8 +24,8 @@ export const professionalIdentity = {
   contactEmail: "tomasgarbarino.dev@gmail.com",
   profilePath: "/product-engineering",
   homeDescription: {
-    en: "Tomás Garbarino is a Product Engineer at Flock I+D with over five years in software development. Explore applied AI case studies and research.",
-    es: "Tomás Garbarino es Product Engineer en Flock I+D y tiene más de cinco años en desarrollo de software. Explorá sus casos e investigación en IA aplicada.",
+    en: "Product Engineer at Flock I+D. Explore Agora and Trainly case studies and research on AI evaluation and human review.",
+    es: "Product Engineer en Flock I+D. Explorá los casos de Agora y Trainly y la investigación sobre evaluación de IA y revisión humana.",
   },
   summary: {
     en: "I connect customer discovery, product decisions and hands-on AI implementation.",

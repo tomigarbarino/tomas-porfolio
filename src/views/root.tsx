@@ -38,10 +38,7 @@ export const metadata: Metadata = {
     images: [HOME_SOCIAL_IMAGE],
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/icon.svg?v=tg", type: "image/svg+xml", sizes: "any" },
-    ],
+    icon: { url: "/logo192.png", type: "image/png", sizes: "192x192" },
     apple: { url: "/apple-touch-icon.png?v=tg", sizes: "180x180" },
   },
 };

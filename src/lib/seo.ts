@@ -156,6 +156,7 @@ export function profilePageStructuredData(path: string, title: string, descripti
         name: title,
         description,
         inLanguage: language,
+        primaryImageOfPage: professionalIdentity.portrait,
         mainEntity: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
       },
