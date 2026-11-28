@@ -7,6 +7,8 @@ import { JEV_PUBLICATION } from "./publications";
 const writingPath = "/writing";
 const articlePath = "/writing/jev";
 const labPath = "/research";
+const agoraEvalPath = "/en/agora#eval";
+const trainlyAuditPath = "/en/trainly#audit";
 const writingTitle = "Writing & Research";
 const articleTitle = "How JEV decides in Agora: probabilities, thresholds and human review";
 const articleImage = { url: "/media/agora/agora-03-evidencia-por-requisito.png", width: 1440, height: 900, alt: "Agora criterion evidence and human review — actual interface with fictional demo data" };
@@ -41,7 +43,12 @@ export function writingStructuredData(article: boolean) {
       "@type": "CollectionPage",
       "@id": `${url}#collection`,
       ...shared,
-      hasPart: [{ "@id": `${SITE_URL}${articlePath}#article` }, { "@id": `${SITE_URL}${labPath}#webpage` }],
+      hasPart: [
+        { "@id": `${SITE_URL}${articlePath}#article` },
+        { "@id": `${SITE_URL}${labPath}#webpage` },
+        { "@id": `${SITE_URL}${agoraEvalPath}` },
+        { "@id": `${SITE_URL}${trainlyAuditPath}` },
+      ],
     };
   }
 

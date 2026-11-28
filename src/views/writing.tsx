@@ -29,6 +29,18 @@ export default function WritingPage() {
           <p>Inspect the code, synthetic data and tests behind three experiments on evaluation, retrieval and agent workflows.</p>
           <Link className="wr-ink-link" href="/research">Explore the experiments →</Link>
         </article>
+        <article className="wr-entry">
+          <p className="eyebrow">Agora</p>
+          <h2>Testing interview scores</h2>
+          <p>I added a request for a higher score to a fictional interview and checked how the evaluator scored both versions.</p>
+          <Link className="wr-ink-link" href="/en/agora#eval">See the evaluator test →</Link>
+        </article>
+        <article className="wr-entry">
+          <p className="eyebrow">Trainly</p>
+          <h2>When a slide contradicts the manual</h2>
+          <p>In a demo, I changed one number on a slide and asked the tutor and the slide chat the same question. Which value did each one use?</p>
+          <Link className="wr-ink-link" href="/en/trainly#audit">See the course audit →</Link>
+        </article>
       </div>
       <footer className="wr-footer"><Link href="/#work">Explore my work →</Link><Link href="/#contact">Discuss a product or role ↗</Link></footer>
     </main>

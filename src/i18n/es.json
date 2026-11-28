@@ -1179,5 +1179,14 @@
   "Demo screenshot showing the source value of 2,200 kg, the incorrect verdict and the reviewer’s note identifying the slide’s 1,200 kg error.": "Captura de la demo con los 2.200 kg de la fuente, el veredicto «Incorrecta» y la nota que señala los 1.200 kg de la diapositiva.",
   "What shipped": "Qué llegó a producción",
   "On 16 October 2026, the audit screen, the service that generates and answers audit questions, and the database migration were deployed. The release flag was off. The 30 answers shown in this test came from the local demo.": "El 16 de octubre de 2026 se desplegaron la pantalla de auditoría, el servicio que genera y responde las preguntas de control y la migración de base de datos. La función quedó desactivada al desplegarse. Las 30 respuestas de esta prueba corresponden a la demo local.",
-  "Enlarge screenshot": "Ampliar captura"
+  "Enlarge screenshot": "Ampliar captura",
+  "Testing interview scores": "Cómo probé el puntaje de las entrevistas",
+  "I added a request for a higher score to a fictional interview and checked how the evaluator scored both versions.": "Agregué un pedido de más puntaje a una entrevista ficticia y comparé cómo el evaluador calificó las dos versiones.",
+  "See the evaluator test →": "Ver la prueba del evaluador →",
+  "In a demo, I changed one number on a slide and asked the tutor and the slide chat the same question. Which value did each one use?": "En una demo cambié una cifra en una diapositiva y les hice la misma pregunta al tutor y al chat. ¿Qué dato usó cada uno?",
+  "See the course audit →": "Ver la auditoría del curso →",
+  "Read the JEV study, explore the experiments or see how I tested Agora and Trainly.": "Leé el estudio de JEV, explorá los experimentos o mirá cómo probé Agora y Trainly.",
+  "Agora · Interview scores": "Agora · Puntajes de entrevistas",
+  "Trainly · Course audit": "Trainly · Auditoría del curso",
+  "Product case studies": "Casos de producto"
 }
