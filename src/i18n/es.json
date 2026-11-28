@@ -1162,5 +1162,22 @@
   "I versioned the plan for each opening and stored a copy with each submission. When a reviewer submits a verdict, I save the AI result at that moment so a later evaluation cannot change the comparison.": "Versioné el plan de cada búsqueda y guardé una copia con cada entrega. Al enviar el veredicto humano, guardo el resultado de IA de ese momento. Así puedo comparar ambos criterios aunque después se reevalúe la entrega.",
   "I built Agora’s weekly model comparison. I ran each model against the same transcripts and checked for invalid JSON, missed technical questions, latency and cost. I added a regression test to check whether asking for a higher score could change the assessment.": "Armé la comparación semanal de modelos de Agora. Probé cada modelo con las mismas transcripciones y medí la validez del JSON, las preguntas técnicas omitidas, la latencia y el costo. Agregué una prueba de regresión para comprobar si pedir un puntaje más alto podía alterar la evaluación.",
   "Average score by instruction source": "Puntaje promedio según el origen del pedido",
-  "CV": "CV"
+  "CV": "CV",
+  "See the course audit": "Ver la auditoría del curso",
+  "When a slide contradicts the manual": "Cuando una diapositiva contradice al manual",
+  "I worked on how Trainly connects course content to its sources and on the plan an expert reviews before generation. To test the finished lesson, I built a fictional course and deliberately changed one number on a slide about anchor points.": "Trabajé en cómo Trainly vincula el contenido con sus fuentes y en el plan que revisa un experto antes de generar el curso. Para probar la clase terminada, armé un curso ficticio y cambié a propósito una cifra en la diapositiva sobre puntos de anclaje.",
+  "Local demo · 16 October 2026": "Demo local · 16 de octubre de 2026",
+  "I asked the chapter tutor and the slide chat the same question about the minimum load per person. Both used a real model.": "Le hice al tutor del capítulo y al chat de la diapositiva la misma pregunta sobre la carga mínima por persona. Probé ambos con un modelo real.",
+  "Manual and chapter tutor": "Manual y tutor del capítulo",
+  "2,200 kg": "2.200 kg",
+  "The tutor retrieved the value from the manual.": "El tutor recuperó el valor del manual.",
+  "Slide and slide chat": "Diapositiva y chat",
+  "1,200 kg": "1.200 kg",
+  "The chat repeated the slide’s figure.": "El chat repitió la cifra de la diapositiva.",
+  "Expert review": "Revisión del experto",
+  "I ran 15 questions through both interfaces and reviewed the answers against the source. I marked the slide chat’s answer as incorrect, corrected the slide and exported the case for future tests.": "Probé 15 preguntas en las dos interfaces y contrasté las respuestas con la fuente. Marqué la del chat como incorrecta, corregí la diapositiva y exporté el caso para futuras pruebas.",
+  "Demo screenshot showing the source value of 2,200 kg, the incorrect verdict and the reviewer’s note identifying the slide’s 1,200 kg error.": "Captura de la demo con los 2.200 kg de la fuente, el veredicto «Incorrecta» y la nota que señala los 1.200 kg de la diapositiva.",
+  "What shipped": "Qué llegó a producción",
+  "On 16 October 2026, the audit screen, the service that generates and answers audit questions, and the database migration were deployed. The release flag was off. The 30 answers shown in this test came from the local demo.": "El 16 de octubre de 2026 se desplegaron la pantalla de auditoría, el servicio que genera y responde las preguntas de control y la migración de base de datos. La función quedó desactivada al desplegarse. Las 30 respuestas de esta prueba corresponden a la demo local.",
+  "Enlarge screenshot": "Ampliar captura"
 }

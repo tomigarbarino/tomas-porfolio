@@ -244,3 +244,28 @@ html[data-motion="paused"] .pw .pw-loop li:hover { transform: none; }
   .pw .pw-plane-position:is(:hover,:focus-within) .pw-plane { transform: rotate(var(--plane-turn)); }
   .pw .pw-loop li:hover { transform: none; }
 }
+
+/* Keep the native scroll control and its system behavior. */
+@media (pointer: fine) and (forced-colors: none) {
+  html:has(main:is(.ad, .td)) {
+    --case-scroll-thumb: var(--pop-violet, #c6a7ff);
+    scrollbar-color: var(--case-scroll-thumb) var(--bg);
+  }
+  @supports selector(::-webkit-scrollbar) {
+    html:has(main:is(.ad, .td)) { scrollbar-color: auto; }
+    html:has(main:is(.ad, .td))::-webkit-scrollbar { width: 16px; }
+    html:has(main:is(.ad, .td))::-webkit-scrollbar-track {
+      background: var(--bg);
+      border-inline-start: 1px solid var(--line);
+    }
+    html:has(main:is(.ad, .td))::-webkit-scrollbar-thumb {
+      min-height: 44px;
+      border: 3px solid var(--bg);
+      background:
+        repeating-linear-gradient(to bottom, var(--bg) 0 1px, transparent 1px 3px) center / 6px 7px no-repeat,
+        var(--case-scroll-thumb);
+    }
+    html:has(main:is(.ad, .td))::-webkit-scrollbar-thumb:hover,
+    html:has(main:is(.ad, .td))::-webkit-scrollbar-thumb:active { --case-scroll-thumb: var(--acid); }
+  }
+}

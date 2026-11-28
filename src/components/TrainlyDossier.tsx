@@ -5,6 +5,7 @@ import { ArtifactDrag } from "./ArtifactDrag";
 import { PeelSticker } from "./PeelSticker";
 import { AmbientMotion } from "./AmbientMotion";
 import { MotionPreference } from "./MotionPreference";
+import { TrainlyAuditEvidence } from "./TrainlyAuditEvidence";
 import { TrainlyCaseMotion } from "./TrainlyCaseMotion";
 import { TrainlyLoopExplorer } from "./TrainlyLoopExplorer";
 import { TrainlySectionNav } from "./TrainlySectionNav";
@@ -64,6 +65,7 @@ export function TrainlyDossier() {
             <EvidenceFrame id="learning-sequence" image="trainly-02-plan-decision-bloqueante@2x.png" title="01 / Source → plan → human decision" alt="Actual Trainly plan review with fictional demo data: chapters cite source documents, a conflicting height threshold requires a human decision, and Approve plan and generate is disabled." width={2880} height={1800} />
             <div className="td-evidence-pair"><div className="td-format-note" data-drag-frame><ArtifactDrag label="Move the learning formats note" /><p className="td-label">One path / multiple formats</p><ul>{trainlyDossier.formats.map((item,index) => <li key={item}><span>0{index+1}</span>{item}</li>)}</ul></div><p className="td-experience-story">After review, the same material becomes a learning path. I worked on narration, source context and presentations by level. In the lesson, a learner can pause to ask the tutor for an explanation, an example or a practice question tied to the current slide.</p></div>
             <EvidenceFrame id="trainly-campus" image="trainly-03-actividad-clase-narrada-tutor.png" title="02 / Narrated lesson + contextual tutor" alt="Actual Trainly learning interface with fictional demo data: a narrated lesson and slide-specific AI tutor with explanation, example and question actions." width={1440} height={900} />
+            <TrainlyAuditEvidence />
           </section>
 
           <section id="validation" className="td-section td-validation" data-scroll-depth="-24" data-drag-boundary aria-labelledby="trainly-validation-title">
