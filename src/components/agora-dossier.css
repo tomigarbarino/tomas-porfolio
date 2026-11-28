@@ -266,6 +266,7 @@ html[data-motion="paused"] .ad-contributions > article { transition: none; }
 .ad-eval-schema ul li { margin: 1rem .2rem 0; }
 .ad-eval-schema small { display: block; margin-top: .4rem; }
 @media (max-width: 600px) {
-  .ad-eval table { font-size: .78rem; }
+  .ad-eval table { table-layout: fixed; font-size: .78rem; overflow-wrap: anywhere; }
+  .ad-eval thead th:first-child { width: 36%; }
   .ad-eval td, .ad-eval th { padding-inline: .2rem; }
 }
