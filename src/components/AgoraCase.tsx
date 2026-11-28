@@ -58,6 +58,7 @@ export function AgoraCase() {
           </div>
           <div className="agora-preview__actions">
             <Link className="agora-preview__link" href="/en/agora" prefetch={true}>Read the Agora case <span aria-hidden="true">→</span></Link>
+            <Link href="/en/agora#eval">Explore the eval and Postgres model</Link>
             <a href="#trainly">Next / Trainly <span aria-hidden="true">↓</span></a>
           </div>
         </div>

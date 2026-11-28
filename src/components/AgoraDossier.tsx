@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AmbientMotion } from "./AmbientMotion";
 import { ArtifactDrag } from "./ArtifactDrag";
+import { AgoraEvaluatorEvidence } from "./AgoraEvaluatorEvidence";
 import { AgoraFlow } from "./AgoraFlow";
 import { AgoraDecisionReplay } from "./AgoraDecisionReplay";
 import { AgoraProductLayers } from "./AgoraProductLayers";
@@ -189,6 +190,7 @@ export function AgoraDossier() {
             <SectionHeading number="06" label="Product system" title={<span id="agora-system-title">The product behind<br />the decision.</span>}><p>I contribute to architecture decisions and AI features across these product responsibilities. Manatal integration and bulk search uploads support the recruiter workflow.</p></SectionHeading>
             <aside className="ad-section-sticker ad-section-sticker--commit" data-scroll-depth="-14"><PeelSticker art="commit" title="Small change. Clear check." fact="Check the affected cases, unchanged scores and a control. The scope of a change is part of the decision." tone="lime" /></aside>
             <AgoraProductLayers />
+            <AgoraEvaluatorEvidence />
           </section>
 
           <section className="ad-section ad-next" id="next" aria-labelledby="agora-next-title">

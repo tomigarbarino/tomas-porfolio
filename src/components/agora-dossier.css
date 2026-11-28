@@ -242,3 +242,30 @@
 }
 html[data-motion="paused"] .ad-contributions > article { transition: none; }
 @media (prefers-reduced-motion: reduce) { .ad-contributions > article { transition: none; } }
+
+.ad-eval { scroll-margin-top: 6rem; margin-top: 3rem; padding: clamp(1rem, 4vw, 3rem); border: 1px solid var(--agora-line); background: var(--ad-ink); }
+.ad-eval h3, .ad-eval h4 { max-width: 28ch; font-family: var(--font-display), sans-serif; line-height: 1.08; }
+.ad-eval h3 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.ad-eval h4 { font-size: clamp(1.45rem, 3vw, 2.25rem); }
+.ad-eval p { margin-top: 1rem; max-width: 70ch; line-height: 1.7; }
+.ad-eval section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--agora-line); }
+.ad-eval table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: right; }
+.ad-eval caption, .ad-eval th:first-child { text-align: left; }
+.ad-eval caption { padding-bottom: .6rem; }
+.ad-eval td, .ad-eval th { padding: .65rem .35rem; border-bottom: 1px solid var(--agora-line); }
+.ad-eval tbody td:last-child { color: var(--agora-acid); }
+.ad-eval-schema { margin-top: 1.5rem !important; text-align: center; }
+.ad-eval-schema strong { display: block; }
+.ad-eval-schema ol { display: grid; justify-items: center; }
+.ad-eval-schema li { position: relative; padding: .65rem; border: 1px solid var(--agora-line); }
+.ad-eval-schema ol li { width: 60%; }
+.ad-eval-schema ol li + li, .ad-eval-schema ul { margin-top: 1rem; }
+.ad-eval-schema ol li + li::before, .ad-eval-schema ul::before, .ad-eval-schema ul li::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 1rem; border-left: 1px solid var(--ad-violet); }
+.ad-eval-schema ul { display: grid; position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ad-eval-schema ul::after { content: ""; position: absolute; top: 0; left: 25%; right: 25%; border-top: 1px solid var(--ad-violet); }
+.ad-eval-schema ul li { margin: 1rem .2rem 0; }
+.ad-eval-schema small { display: block; margin-top: .4rem; }
+@media (max-width: 600px) {
+  .ad-eval table { font-size: .78rem; }
+  .ad-eval td, .ad-eval th { padding-inline: .2rem; }
+}
