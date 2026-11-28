@@ -24,7 +24,7 @@ export const professionalIdentity = {
   contactEmail: "tomasgarbarino.dev@gmail.com",
   profilePath: "/product-engineering",
   homeDescription: {
-    en: "Product Engineer at Flock I+D. Explore Agora and Trainly case studies and research on AI evaluation and human review.",
+    en: "Tomás Garbarino is a Product Engineer at Flock I+D. Explore Agora and Trainly case studies and research on AI evaluation and human review.",
     es: "Product Engineer en Flock I+D. Explorá los casos de Agora y Trainly y la investigación sobre evaluación de IA y revisión humana.",
   },
   summary: {
