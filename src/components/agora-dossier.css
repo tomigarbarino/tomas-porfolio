@@ -1,3 +1,28 @@
+/* Keep the native scroll control and its system behavior. */
+@media (pointer: fine) and (forced-colors: none) {
+  html:has(main.ad) {
+    --ad-scroll-thumb: var(--pop-violet, #c6a7ff);
+    scrollbar-color: var(--ad-scroll-thumb) var(--bg);
+  }
+  @supports selector(::-webkit-scrollbar) {
+    html:has(main.ad) { scrollbar-color: auto; }
+    html:has(main.ad)::-webkit-scrollbar { width: 16px; }
+    html:has(main.ad)::-webkit-scrollbar-track {
+      background: var(--bg);
+      border-inline-start: 1px solid var(--line);
+    }
+    html:has(main.ad)::-webkit-scrollbar-thumb {
+      min-height: 44px;
+      border: 3px solid var(--bg);
+      background:
+        repeating-linear-gradient(to bottom, var(--bg) 0 1px, transparent 1px 3px) center / 6px 7px no-repeat,
+        var(--ad-scroll-thumb);
+    }
+    html:has(main.ad)::-webkit-scrollbar-thumb:hover,
+    html:has(main.ad)::-webkit-scrollbar-thumb:active { --ad-scroll-thumb: var(--acid); }
+  }
+}
+
 .ad {
   --ad-cream: #f2efde;
   --ad-ink: #080909;
@@ -163,9 +188,9 @@
 @media (max-width: 999px) {
   .ad-case-layout { display: block; }
   .ad-rail { margin-bottom: 20px; }
-  .ad-rail > nav { display: flex; gap: 8px; overflow-x: auto; padding: 14px 4px 20px; }
+  .ad-rail > nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: 6px; padding: 14px 0 20px; }
   .ad-rail nav > p, .ad-rail-note { display: none; }
-  .ad-rail nav > a { flex: 0 0 auto; gap: 10px; min-height: 48px; padding: 10px 13px; border: 1px solid var(--line); }
+  .ad-rail nav > a { gap: 8px; min-height: 48px; padding: 8px; border: 1px solid var(--line); }
   .ad-rail a > i { display: none; }
   .ad-section { padding-block: 56px 64px; }
 }
