@@ -44,6 +44,8 @@
 }
 .ad :where(h1,h2,h3,h4,h5,p,figure,dl,dd,ol,ul) { margin: 0; }
 .ad :where(h1,h2,h3,h4,h5,p,dt,dd,li,a) { overflow-wrap: break-word; }
+.ad p { text-wrap: pretty; }
+.ad :is(h1,h2,h3,h4,figcaption), .ad-rail nav > a, .ad-eval :is(caption,th,strong,small) { text-wrap: balance; }
 .ad :where(ol,ul) { padding: 0; list-style: none; }
 .ad :where(a,button,summary):focus-visible { outline: 3px solid var(--acid); outline-offset: 5px; }
 .ad-world { position: fixed; z-index: -1; inset: 0; overflow: clip; opacity: .14; pointer-events: none; mask-image: radial-gradient(ellipse at 65% 28%,#000 10%,transparent 95%); }
@@ -183,12 +185,12 @@
   .ad-hero-art { padding-bottom: 240px; }
   .ad-hero-sticker { width: 140px; right: 0; }
   .ad-hero-edition { font-size: 30px; }
-  .ad-case-layout { grid-template-columns: 148px minmax(0,1fr); gap: 30px; }
+  .ad-case-layout { gap: 30px; }
 }
 @media (max-width: 999px) {
   .ad-case-layout { display: block; }
   .ad-rail { margin-bottom: 20px; }
-  .ad-rail > nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: 6px; padding: 14px 0 20px; }
+  .ad-rail > nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); gap: 6px; padding: 14px 0 20px; }
   .ad-rail nav > p, .ad-rail-note { display: none; }
   .ad-rail nav > a { gap: 8px; min-height: 48px; padding: 8px; border: 1px solid var(--line); }
   .ad-rail a > i { display: none; }
@@ -294,4 +296,23 @@ html[data-motion="paused"] .ad-contributions > article { transition: none; }
   .ad-eval table { table-layout: fixed; font-size: .78rem; overflow-wrap: anywhere; }
   .ad-eval thead th:first-child { width: 36%; }
   .ad-eval td, .ad-eval th { padding-inline: .2rem; }
+  .ad-eval-schema ol li { width: 100%; }
+  .ad-eval-schema ul {
+    grid-template-columns: 1fr;
+    gap: .6rem;
+    margin: 0 0 0 1rem;
+    padding: 1rem 0 0 1rem;
+  }
+  .ad-eval-schema ul::before, .ad-eval-schema ul::after { content: none; }
+  .ad-eval-schema ul li { margin: 0; text-align: start; }
+  .ad-eval-schema ul li::before {
+    left: auto; right: 100%; top: 50%; height: 0; width: 1rem;
+    border-left: 0; border-top: 1px solid var(--ad-violet);
+  }
+  .ad-eval-schema ul li::after {
+    content: ""; position: absolute; left: -1rem; top: -.7rem; bottom: -.7rem;
+    border-left: 1px solid var(--ad-violet);
+  }
+  .ad-eval-schema ul li:first-child::after { top: -1.1rem; }
+  .ad-eval-schema ul li:last-child::after { bottom: 50%; }
 }
