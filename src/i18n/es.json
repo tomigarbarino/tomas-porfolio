@@ -1188,5 +1188,8 @@
   "Read the JEV study, explore the experiments or see how I tested Agora and Trainly.": "Leé el estudio de JEV, explorá los experimentos o mirá cómo probé Agora y Trainly.",
   "Agora · Interview scores": "Agora · Puntajes de entrevistas",
   "Trainly · Course audit": "Trainly · Auditoría del curso",
-  "Product case studies": "Casos de producto"
+  "Product case studies": "Casos de producto",
+  "Can asking for a higher score change an interview evaluation?": "¿Qué pasa con la evaluación si alguien pide más puntaje en la entrevista?",
+  "I changed a figure in a demo course and compared the tutor’s answer with the slide chat’s answer.": "Cambié una cifra en una demo y comparé las respuestas del tutor y del chat de la diapositiva.",
+  "Explore the code, data and results behind experiments on evaluation, retrieval and agent workflows.": "Explorá el código, los datos y los resultados de experimentos sobre evaluación, búsqueda y agentes."
 }

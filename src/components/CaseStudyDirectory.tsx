@@ -7,6 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createPortal } from "react-dom";
 import { useMotionPreference } from "./MotionPreference";
 import "./case-study-directory.css";
+import "./portfolio-directory.css";
 
 const cascadeLayouts = {
   agora: [
@@ -419,7 +420,7 @@ export function CaseStudyDirectory() {
   if (!preview) throw new Error("CaseStudyDirectory requires CaseStudyPreviewProvider");
 
   return (
-    <nav className="pw-case-directory" aria-label="Case studies">
+    <nav className="pw-case-directory portfolio-directory" aria-label="Case studies">
       {cases.map((item) => (
         <Link key={item.id} ref={(node) => preview.registerLink(item.id, node)}
           href={item.href} prefetch={true} data-case-preview={item.id}
