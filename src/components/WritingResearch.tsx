@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { WritingDirectory } from "./WritingDirectory";
 import "./writing-research.css";
 
 export function WritingResearch() {
@@ -8,6 +7,5 @@ export function WritingResearch() {
       <h2 id="writing-title">Writing <span>&amp; Research.</span></h2>
       <Link href="/writing">Open the catalogue →</Link>
     </header>
-    <WritingDirectory />
   </section>;
 }

@@ -1,5 +1,5 @@
 .writing-preview { position:relative; z-index:1; padding:72px max(20px,calc((100vw - 1280px)/2 + 64px)); border-block:1px solid var(--line); background:var(--bg); }
-.writing-preview__heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px 24px; margin-bottom:28px; }
+.writing-preview__heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px 24px; }
 .writing-preview h2 { font-size:clamp(44px,5vw,72px); line-height:1; text-wrap:balance; }
 .writing-preview h2 span { color:var(--acid); }
 .writing-preview__heading a { display:inline-flex; align-items:center; min-height:44px; color:var(--acid); font-size:12px; text-underline-offset:5px; }

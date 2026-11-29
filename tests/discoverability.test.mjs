@@ -9,6 +9,14 @@ const require = createRequire(import.meta.url);
 const ts = require('typescript');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(path.join(root, file), 'utf8');
+
+test('the homepage links to the reading catalogue without rendering the directory twice', () => {
+  const preview = read('src/components/WritingResearch.tsx');
+  assert.match(preview, /href="\/writing"/);
+  assert.doesNotMatch(preview, /WritingDirectory/);
+  assert.match(read('src/views/writing.tsx'), /<WritingDirectory\s*\/>/);
+});
+
 // Run the actual metadata functions, resolving the project's TypeScript aliases.
 const cache = new Map();
 function load(file) {
