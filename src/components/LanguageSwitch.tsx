@@ -11,12 +11,31 @@ function subscribe(callback: () => void) {
   return () => { window.removeEventListener("hashchange", callback); window.removeEventListener("popstate", callback); };
 }
 
-export function LanguageSwitch() {
+export function LanguageSwitch({ linkToHome = false }: { linkToHome?: boolean }) {
   const pathname = usePathname();
   const fragment = useSyncExternalStore(subscribe, () => window.location.hash, () => "");
-  const paths = languagePaths(pathname);
+  const paths = languagePaths(linkToHome ? "/" : pathname);
+  const suffix = linkToHome ? "" : fragment;
   const spanish = pathname === "/es" || pathname.startsWith("/es/");
-  return <nav className="language-switch" aria-label={spanish ? "Idioma" : "Language"}>
-    {(["en", "es"] as const).map(locale => <a key={locale} href={`${paths[locale]}${fragment}`} hrefLang={locale} lang={locale} aria-current={(spanish ? "es" : "en") === locale ? "page" : undefined} aria-label={locale === "en" ? "Read this page in English" : "Leer esta página en español"}>{locale.toUpperCase()}</a>)}
-  </nav>;
+  const currentLocale = spanish ? "es" : "en";
+  const labels = linkToHome
+    ? { en: "Go to the English homepage", es: "Ir al inicio en español" }
+    : { en: "Read this page in English", es: "Leer esta página en español" };
+
+  return (
+    <nav className="language-switch" aria-label={spanish ? "Idioma" : "Language"}>
+      {(["en", "es"] as const).map(locale => (
+        <a
+          key={locale}
+          href={`${paths[locale]}${suffix}`}
+          hrefLang={locale}
+          lang={locale}
+          aria-current={!linkToHome && currentLocale === locale ? "page" : undefined}
+          aria-label={labels[locale]}
+        >
+          {locale.toUpperCase()}
+        </a>
+      ))}
+    </nav>
+  );
 }

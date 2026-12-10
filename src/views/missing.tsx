@@ -16,7 +16,7 @@ export default function NotFound() {
     <MotionPreference>
       <a className="skip-link" href="#lost-signals">Skip to packet recovery</a>
       <div className="secret404">
-        <SiteHeader context="case" backHref="/#top" />
+        <SiteHeader context="case" backHref="/#top" languageLinksToHome />
         <main className="secret404__body" id="missing-page">
           <div className="secret404__intro">
             <p className="secret404__eyebrow">404 / Page not found</p>

@@ -13,6 +13,7 @@ class Shell(HTMLParser):
         self.titles = []
         self.robots = []
         self.links = []
+        self.language_links = []
         self.ids = set()
         self.video_count = 0
         self._title = False
@@ -28,6 +29,8 @@ class Shell(HTMLParser):
             self.robots.append(attrs.get('content', ''))
         if tag == 'a':
             self.links.append(attrs.get('href'))
+            if 'hreflang' in attrs:
+                self.language_links.append((attrs['hreflang'], attrs.get('href')))
         if 'id' in attrs:
             self.ids.add(attrs['id'])
         if tag == 'video':
@@ -53,7 +56,8 @@ def main():
     if not allowed or base.path not in ('', '/') or base.query or base.fragment:
         args_parser.error('Use a local HTTP build or the canonical production HTTPS origin.')
     results = []
-    for route in ('/404', '/off-the-grid', '/en/absent-page', '/es/404', '/es/off-the-grid'):
+    routes = ('/404', '/off-the-grid', '/en/absent-page', '/&', '/$', '/es/404', '/es/off-the-grid', '/es/&', '/es/$')
+    for route in routes:
         client = (http.client.HTTPSConnection if base.scheme == 'https' else http.client.HTTPConnection)(base.netloc, timeout=20)
         try:
             client.request('GET', route)
@@ -68,6 +72,7 @@ def main():
                 'noindex': any('noindex' in robots for robots in shell.robots),
                 'one_descriptive_title': len(shell.titles) == 1 and '404' in shell.titles[0] and ('Fuera del mapa' if spanish else 'Off the grid') in shell.titles[0],
                 'server_shell': {'missing-page', 'lost-signals'} <= shell.ids,
+                'language_home_links': sorted(shell.language_links) == [('en', '/'), ('es', '/es')],
                 'return_link': (prefix or '/') in shell.links,
                 'shared_navigation': {prefix + suffix for suffix in ('#top', '#work', '#story', '#contact')} <= set(shell.links) if spanish else {'/#top', '/#work', '/#story', '/#contact'} <= set(shell.links),
                 'cv_download': '/documents/tomas-garbarino-cv-en.pdf' in shell.links,

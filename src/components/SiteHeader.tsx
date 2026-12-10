@@ -12,6 +12,7 @@ type SiteHeaderProps = {
   context?: "home" | "case" | "writing";
   backHref?: string;
   backLabel?: string;
+  languageLinksToHome?: boolean;
 };
 
 const navigation = [
@@ -28,7 +29,12 @@ function subscribeHash(callback: () => void) {
   return () => { window.removeEventListener("hashchange", callback); window.removeEventListener("popstate", callback); };
 }
 
-export function SiteHeader({ context = "home", backHref = "/#work", backLabel = "Back to portfolio" }: SiteHeaderProps) {
+export function SiteHeader({
+  context = "home",
+  backHref = "/#work",
+  backLabel = "Back to portfolio",
+  languageLinksToHome,
+}: SiteHeaderProps) {
   const { paused, setPaused, reducedMotion } = useMotionPreference();
   const pathname = usePathname();
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash.slice(1), () => "");
@@ -50,7 +56,7 @@ export function SiteHeader({ context = "home", backHref = "/#work", backLabel = 
           })}
           <CVDownloadLink className="site-header__cv">CV <span aria-hidden="true">↓</span></CVDownloadLink>
         </nav>
-        <div className="site-header__tools"><LanguageSwitch /><button
+        <div className="site-header__tools"><LanguageSwitch linkToHome={languageLinksToHome} /><button
           className="site-header__motion motion-toggle"
           type="button"
           disabled={reducedMotion}
