@@ -1,3 +1,4 @@
+import { studyPath } from "@/research/catalog";
 import { languagePaths } from "@/i18n/routes";
 import { professionalEvidence, professionalIdentity, teamProjectExperience } from "@/i18n/professional-identity";
 
@@ -26,6 +27,11 @@ type ProfileCopy = {
     items: { label: string; text: string }[];
   };
   proofCards: ProofCard[];
+  research: {
+    heading: string;
+    intro: string;
+    items: { label: string; text: string; href: string }[];
+  };
   fit: { heading: string; text: string };
   contactPrompt: { text: string; emailLabel: string; emailSubject: string; linkedInLabel: string };
 };
@@ -34,8 +40,8 @@ const identity = `${professionalIdentity.name} · ${professionalIdentity.locatio
 
 export const productEngineeringProfile: Record<"en" | "es", ProfileCopy> = {
   en: {
-    title: "Product engineering for web products and AI",
-    description: "Tomás Garbarino, AI Product Engineer in Buenos Aires. Explore case studies on agentic workflows, source-grounded AI features and AI evaluation with human review.",
+    title: "Applied AI Product Engineer in Argentina",
+    description: "Product Engineer in Buenos Aires, Argentina. Explore applied AI at Flock I+D, RAG retrieval traces, agent workflows and AI evaluation with human review.",
     identity,
     proofHeading: "Decisions, implementation and evidence",
     experienceLabel: "Self-reported experience",
@@ -80,6 +86,32 @@ export const productEngineeringProfile: Record<"en" | "es", ProfileCopy> = {
         linkLabel: "Read the Trainly case",
       },
     ],
+    research: {
+      heading: "Applied AI studies and reproducible examples",
+      intro: "I studied interview evaluation and CV review in Agora. For the separate lab experiments, I defined the research questions and Codex agents coordinated by Astra implemented and checked the runs.",
+      items: [
+        {
+          label: "AI evaluation and human review in Agora",
+          text: "In my retrospective JEV study, lowering the CV rejection threshold from 0.30 to 0.05 sent 136 of 496 applications to review, up from 32. Hiring outcomes were outside the study.",
+          href: languagePaths(professionalEvidence.jev.path).en,
+        },
+        {
+          label: "RAG observability and retrieval evaluation",
+          text: "The retriever found the evidence for all 14 answerable questions. The system made 15 correct decisions across 18 questions. Trace Q17 shows why a valid citation can still miss the question.",
+          href: studyPath("en", "rag-observability"),
+        },
+        {
+          label: "Testing when to ask for human review",
+          text: "On 1,200 held-out synthetic cases, the policy automated 786 decisions and referred 414 for review. The experiment measured queue size, leaving reviewer time unmeasured.",
+          href: studyPath("en", "ai-evaluation"),
+        },
+        {
+          label: "Multi-agent workflows under a fixed token budget",
+          text: "Compare a single model call with sequential, parallel and routed workflows on eight synthetic tasks. Inspect the runs and the limits of a small sample.",
+          href: studyPath("en", "multi-agent-architectures"),
+        },
+      ],
+    },
     fit: {
       heading: "Where I can be useful",
       text: "A good fit is a team with a real workflow to improve—such as learning from scattered company knowledge, making AI-supported decisions reviewable, or turning a manual process into a usable web product—and a need for someone who can connect product decisions with end-to-end implementation.",
@@ -92,8 +124,8 @@ export const productEngineeringProfile: Record<"en" | "es", ProfileCopy> = {
     },
   },
   es: {
-    title: "Ingeniería de producto para aplicaciones web e IA",
-    description: "Tomás Garbarino, ingeniero de producto de IA en Buenos Aires. Casos de flujos con agentes, generación vinculada a fuentes y evaluación de IA con revisión humana.",
+    title: "Product Engineer de IA aplicada en Argentina",
+    description: "Ingeniero de producto en Buenos Aires, Argentina. Casos de IA aplicada en Flock I+D, trazas de RAG, flujos con agentes y evaluación de IA con revisión humana.",
     identity,
     proofHeading: "Decisiones, implementación y evidencia",
     experienceLabel: "Experiencia declarada",
@@ -138,6 +170,32 @@ export const productEngineeringProfile: Record<"en" | "es", ProfileCopy> = {
         linkLabel: "Leer el caso Trainly",
       },
     ],
+    research: {
+      heading: "Estudios y ejemplos reproducibles de IA aplicada",
+      intro: "En Agora estudié la evaluación de entrevistas y la revisión de CV. Para los experimentos independientes del laboratorio definí las preguntas de investigación. Astra coordinó a los agentes Codex que implementaron y verificaron las pruebas.",
+      items: [
+        {
+          label: "Evaluación de IA y revisión humana en Agora",
+          text: "En mi análisis retrospectivo de JEV, al bajar el umbral de rechazo de CV de 0,30 a 0,05, los casos para revisar pasaron de 32 a 136 sobre 496 postulaciones. El estudio no midió resultados de contratación.",
+          href: languagePaths(professionalEvidence.jev.path).es,
+        },
+        {
+          label: "Observabilidad de RAG y evaluación de la recuperación",
+          text: "El buscador encontró la evidencia en las 14 preguntas con respuesta. El sistema acertó 15 de 18 decisiones. La traza Q17 muestra cómo una cita fiel puede ser irrelevante.",
+          href: studyPath("es", "rag-observability"),
+        },
+        {
+          label: "Cuándo derivar una decisión a revisión humana",
+          text: "Sobre 1.200 casos sintéticos reservados para la prueba, la política automatizó 786 decisiones y derivó 414 a revisión. Se midió el tamaño de la cola. Quedó pendiente medir el tiempo de revisión.",
+          href: studyPath("es", "ai-evaluation"),
+        },
+        {
+          label: "Sistemas multiagente con un límite fijo de tokens",
+          text: "Compará una llamada al modelo con flujos en secuencia, en paralelo y con enrutador sobre ocho tareas sintéticas. Podés revisar cada ejecución y los límites de la muestra.",
+          href: studyPath("es", "multi-agent-architectures"),
+        },
+      ],
+    },
     fit: {
       heading: "Dónde puedo aportar",
       text: "Tiene sentido conversar si tu equipo tiene un flujo real para mejorar —por ejemplo, aprender desde conocimiento disperso, hacer revisables decisiones apoyadas por IA o convertir un proceso manual en un producto web usable— y necesita a alguien que conecte las decisiones de producto con la implementación de punta a punta.",

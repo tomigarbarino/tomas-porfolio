@@ -26,6 +26,10 @@
 .pe-paper span { font-size: 13px; }
 .pe-fit { border-top: 1px solid var(--line); padding: 42px 0; }
 .pe-fit p { max-width: 850px; font-size: 18px; }
+.pe-studies__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 24px 40px; margin-top: 32px; }
+.pe-studies__grid article { border-top: 1px solid var(--line); }
+.pe-studies__grid h3 { font-size: 20px; line-height: 1.35; }
+.pe-studies__grid p { font-size: 16px; color: var(--muted); margin-top: 8px; }
 .pe-contact { border: 1px solid var(--acid); padding: 35px; }
 .pe-contact p { max-width: 720px; margin-bottom: 24px; }
 .pe-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }

@@ -15,8 +15,8 @@ const articleImage = { url: "/media/agora/agora-03-evidencia-por-requisito.png",
 
 export function writingMetadata(article: boolean): Metadata {
   const path = article ? articlePath : writingPath;
-  const title = article ? articleTitle : writingTitle;
-  const description = article ? "Read the complete JEV study by Tomás Garbarino: methods, results, 7 figures, 8 tables, references and appendices, with the original PDF available to download." : "Research and writing by Tomás Garbarino on product engineering, AI evaluation and decisions people can inspect.";
+  const title = article ? "AI interview evaluation with human review | JEV in Agora" : writingTitle;
+  const description = article ? "A retrospective study of 220 interview questions and 496 applications. See how changing a CV threshold shifted human review from 32 to 136 cases." : "Research and writing by Tomás Garbarino on product engineering, AI evaluation and decisions people can inspect.";
   const image = article ? articleImage : { url: "/media/hero-ascii.png", width: 1152, height: 648, alt: "Tomás Garbarino — Writing & Research" };
   return {
     title,
