@@ -27,14 +27,14 @@ export const records = {
   },
   "rag-observability": {
     en: {
-      title: "Can a trace explain an irrelevant answer in RAG?",
+      title: "RAG observability: why a valid citation can miss the question",
       data: "Seven fictional documents, 18 fixed questions and labeled evidence for the 14 answerable questions.",
       method: "Compare document and section retrieval using word overlap or BM25. An extractive reader records the retrieved text, source offset and decision for each question.",
       result: "Each configuration made 15 of 18 correct decisions. Section-level BM25 retrieved the labeled evidence for all 14 answerable questions. On a battery question, the reader returned an exact quote about booking a telescope.",
       limit: "The corpus is small and in English. The reader extracts text directly. A matching quote verifies its source but does not establish that it answers the question.",
     },
     es: {
-      title: "¿Qué revela una traza cuando RAG responde algo irrelevante?",
+      title: "Observabilidad de RAG: por qué una cita válida puede ser irrelevante",
       data: "Siete documentos ficticios, 18 preguntas fijas y evidencia etiquetada para las 14 preguntas con respuesta.",
       method: "Se compararon búsquedas por documento y por sección mediante coincidencia de palabras o BM25. Un lector extractivo registró el texto recuperado, su posición en la fuente y la decisión.",
       result: "Cada configuración acertó 15 de 18 decisiones. BM25 por sección recuperó la evidencia etiquetada en las 14 preguntas con respuesta. Para una consulta sobre baterías, el lector citó literalmente cómo reservar un telescopio.",

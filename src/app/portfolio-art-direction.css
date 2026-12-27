@@ -2,6 +2,8 @@
 :root { --pop-violet: #c6a7ff; --pop-pink: #ff76b9; }
 [data-drag-frame] > .artifact-drag:not(.peel-sticker__move) { position: absolute; z-index: 5; top: 8px; right: 8px; }
 [data-drag-frame][data-artifact-dragging="true"] { z-index: 8; }
+.observatory .hero-contribution a { display: inline-block; padding-block: 6px; color: var(--acid); text-decoration: underline; text-underline-offset: 4px; }
+.observatory .hero-contribution a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .hero-role { color: var(--acid); font-size: .7em; text-transform: uppercase; letter-spacing: .025em; }
 .portfolio-dialog .dialog-bar { padding-right: 50px; }
 .portfolio-dialog .dialog-bar > .artifact-drag { position: static; flex: 0 0 66px; margin-left: auto; opacity: 1; font-size: 10px; }

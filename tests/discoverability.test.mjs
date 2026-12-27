@@ -24,7 +24,7 @@ function load(file) {
   if (file.endsWith('.json')) return JSON.parse(read(file));
   const loadedModule = { exports: {} };
   cache.set(file, loadedModule.exports);
-  const js = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  const js = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
   const resolve = specifier => {
     const target = specifier.startsWith('@/') ? `src/${specifier.slice(2)}` : path.posix.join(path.posix.dirname(file), specifier);
     return load(target.endsWith('.json') ? target : `${target}.ts`);
@@ -148,4 +148,28 @@ test('robots preserves public search while opting out of independently controlle
     rules: [{ userAgent: '*', allow: '/' }, { userAgent: ['GPTBot', 'ClaudeBot'], disallow: '/' }],
     sitemap: 'https://tomasgarbarino.com/sitemap.xml',
   });
+});
+
+test('Applied AI profiles link to local, indexable studies in each language', () => {
+  const { productEngineeringProfile } = load('src/content/product-engineering-profile.ts');
+  for (const lang of ['en', 'es']) {
+    const copy = productEngineeringProfile[lang];
+    assert.match(copy.title, /Product Engineer.*Argentina/);
+    assert.match(copy.title, lang === 'en' ? /Applied AI/ : /IA aplicada/);
+    const prefix = lang === 'es' ? '/es' : '';
+    const paths = copy.research.items.map(item => item.href);
+    assert.deepEqual(paths, ['/writing/jev', '/research/rag-observability', '/research/ai-evaluation', '/research/multi-agent-architectures'].map(p => prefix + p));
+    for (const href of paths) assert.ok(entries.some(entry => entry.url === absolute(href)), href);
+  }
+});
+
+test('JEV search copy keeps the academic headline and original URL', () => {
+  const metadata = writing.writingMetadata(true);
+  assert.match(metadata.title, /AI interview evaluation with human review/);
+  assert.match(metadata.description, /retrospective.*496.*32.*136/);
+  assert.equal(metadata.alternates.canonical, absolute('/writing/jev'));
+  const article = writing.writingStructuredData(true)['@graph'].find(node => node['@type'] === 'Article');
+  assert.match(article.headline, /^How JEV decides in Agora/);
+  assert.equal(metadata.openGraph.title, metadata.title);
+  assert.equal(metadata.twitter.description, metadata.description);
 });

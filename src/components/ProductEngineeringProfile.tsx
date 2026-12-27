@@ -47,7 +47,17 @@ export function ProductEngineeringProfile({ language }: { language: "en" | "es" 
             <Link className="pe-case__link" href={proof.href}>{proof.linkLabel} <span aria-hidden="true">→</span></Link>
           </div>
         </article>)}
-        <Link className="pe-case__link" href="/writing">Research evidence: JEV study and AI engineering lab →</Link>
+      </section>
+
+      <section className="pe-fit pe-studies" aria-labelledby="research-title">
+        <h2 id="research-title">{copy.research.heading}</h2>
+        <p>{copy.research.intro}</p>
+        <div className="pe-studies__grid">
+          {copy.research.items.map(item => <article key={item.href}>
+            <h3><Link className="pe-case__link" href={item.href}>{item.label} <span aria-hidden="true">→</span></Link></h3>
+            <p>{item.text}</p>
+          </article>)}
+        </div>
       </section>
 
       <section className="pe-fit" aria-labelledby="fit-title"><h2 id="fit-title">{copy.fit.heading}</h2><p>{copy.fit.text}</p></section>
